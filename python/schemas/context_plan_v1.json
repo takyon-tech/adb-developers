@@ -1,0 +1,304 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AVA Context Plan, version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["plan_version", "principal", "sources", "operations", "requirements", "response"],
+  "properties": {
+    "plan_version": {"const": "1"},
+    "name": {"$ref": "#/definitions/ident"},
+    "view": {"$ref": "#/definitions/ident"},
+    "principal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tenant", "subject"],
+      "properties": {
+        "tenant": {"$ref": "#/definitions/label"},
+        "subject": {"$ref": "#/definitions/label"},
+        "policy_scope": {
+          "type": "array", "maxItems": 16, "uniqueItems": true,
+          "items": {"$ref": "#/definitions/label"}
+        }
+      }
+    },
+    "sources": {
+      "type": "array", "minItems": 1, "maxItems": 32,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "table"],
+        "properties": {
+          "name": {"$ref": "#/definitions/ident"},
+          "table": {"$ref": "#/definitions/ident"},
+          "role": {"enum": ["facts", "documents", "chunks"]},
+          "key": {"type": "array", "maxItems": 8, "items": {"$ref": "#/definitions/ident"}},
+          "event_time_column": {"$ref": "#/definitions/ident"},
+          "valid_from_column": {"$ref": "#/definitions/ident"},
+          "valid_to_column": {"$ref": "#/definitions/ident"},
+          "recorded_at_column": {"$ref": "#/definitions/ident"},
+          "max_source_lag_ms": {"type": "integer", "minimum": 0}
+        }
+      }
+    },
+    "adapters": {
+      "type": "array", "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "kind", "endpoint"],
+        "properties": {
+          "name": {"$ref": "#/definitions/ident"},
+          "kind": {"enum": ["embed", "rerank", "extract"]},
+          "endpoint": {"$ref": "#/definitions/label"},
+          "model_revision": {"$ref": "#/definitions/label"},
+          "max_calls": {"type": "integer", "minimum": 0},
+          "max_tokens": {"type": "integer", "minimum": 0},
+          "decode": {"enum": ["free", "grammar"]}
+        }
+      }
+    },
+    "parameters": {
+      "type": "object", "maxProperties": 64,
+      "propertyNames": {"pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$"},
+      "additionalProperties": {"type": ["string", "integer", "boolean"]}
+    },
+    "time": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "known_at": {"$ref": "#/definitions/timestamp"},
+        "valid_at": {"$ref": "#/definitions/timestamp"},
+        "snapshot": {"enum": ["latest"]}
+      }
+    },
+    "operations": {
+      "type": "array", "minItems": 1, "maxItems": 32,
+      "items": {"$ref": "#/definitions/operation"}
+    },
+    "output_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": {"$ref": "#/definitions/ident"},
+        "revision": {"type": "integer", "minimum": 1}
+      }
+    },
+    "requirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["correctness"],
+      "properties": {
+        "correctness": {"enum": ["strict", "bounded", "exploratory"]},
+        "max_source_lag_ms": {"type": "integer", "minimum": 0},
+        "context_deadline_ms": {"type": "integer", "minimum": 1},
+        "max_input_tokens": {"type": "integer", "minimum": 1},
+        "max_context_cost_microusd": {"type": "integer", "minimum": 0},
+        "max_adapter_calls": {"type": "integer", "minimum": 0},
+        "min_evidence_coverage_bp": {"type": "integer", "minimum": 0, "maximum": 10000},
+        "min_search_recall_bp": {"type": "integer", "minimum": 0, "maximum": 10000},
+        "citations_required": {"type": "boolean"},
+        "token_counter": {"$ref": "#/definitions/label"},
+        "token_margin_bp": {"type": "integer", "minimum": 0, "maximum": 5000}
+      }
+    },
+    "approximations": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "approximate_search": {"type": "boolean"},
+        "stale_view": {"type": "boolean"},
+        "reused_candidates": {"type": "boolean"},
+        "skipped_adapter": {"type": "boolean"}
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "required": {"type": "boolean"},
+        "max_spans": {"type": "integer", "minimum": 1, "maximum": 1000},
+        "spans_from": {"type": "array", "maxItems": 32, "items": {"$ref": "#/definitions/ident"}}
+      }
+    },
+    "response": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode"],
+      "properties": {
+        "mode": {"enum": ["context_only", "structured_result", "subscription"]}
+      }
+    }
+  },
+  "definitions": {
+    "ident": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$"},
+    "label": {"type": "string", "pattern": "^[A-Za-z0-9_.:@-]{1,128}$"},
+    "timestamp": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(Z|[+-][0-9]{2}:[0-9]{2})$"
+    },
+    "scalar": {"type": ["string", "integer", "boolean"]},
+    "filter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["col", "op"],
+      "oneOf": [{"required": ["value"]}, {"required": ["param"]}],
+      "properties": {
+        "col": {"$ref": "#/definitions/ident"},
+        "op": {"enum": ["eq", "ne", "lt", "le", "gt", "ge"]},
+        "value": {"$ref": "#/definitions/scalar"},
+        "param": {"$ref": "#/definitions/ident"}
+      }
+    },
+    "operation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "op", "source"],
+      "properties": {
+        "id": {"$ref": "#/definitions/ident"},
+        "op": {"enum": ["select", "aggregate", "search", "embed", "rerank", "extract", "pool", "rank",
+                        "derive", "statistic", "timeseries",
+                        "detect_change", "decompose", "price_volume_mix", "attribute", "compare_peers"]},
+        "source": {"$ref": "#/definitions/ident"},
+        "output": {"enum": ["facts", "evidence"]},
+        "columns": {"type": "array", "minItems": 1, "maxItems": 64, "items": {"$ref": "#/definitions/ident"}},
+        "filters": {"type": "array", "maxItems": 16, "items": {"$ref": "#/definitions/filter"}},
+        "group_by": {"type": "array", "maxItems": 8, "items": {"$ref": "#/definitions/ident"}},
+        "aggs": {
+          "type": "array", "minItems": 1, "maxItems": 16,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["fn", "col", "as"],
+            "properties": {
+              "fn": {"enum": ["SUM", "AVG", "COUNT", "MIN", "MAX", "STD", "SDV", "FIRST", "LAST"]},
+              "col": {"$ref": "#/definitions/ident"},
+              "as": {"$ref": "#/definitions/ident"}
+            }
+          }
+        },
+        "order_by": {
+          "type": "array", "maxItems": 8,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["col"],
+            "properties": {
+              "col": {"$ref": "#/definitions/ident"},
+              "dir": {"enum": ["ASC", "DESC"]}
+            }
+          }
+        },
+        "limit": {"type": "integer", "minimum": 1, "maximum": 10000},
+        "text_col": {"$ref": "#/definitions/ident"},
+        "vec_col": {"$ref": "#/definitions/ident"},
+        "query_text": {"type": "string", "maxLength": 4096},
+        "query_param": {"$ref": "#/definitions/ident"},
+        "query_vector": {"type": "string", "pattern": "^-?[0-9]+(\\.[0-9]+)?( -?[0-9]+(\\.[0-9]+)?)*$"},
+        "top_k": {"type": "integer", "minimum": 1, "maximum": 100},
+        "extract_schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "maxProperties": 32,
+          "patternProperties": {
+            "^[A-Za-z_][A-Za-z0-9_]{0,63}$": {"type": "string", "maxLength": 16}
+          }
+        },
+        "adapter": {"$ref": "#/definitions/ident"},
+        "input": {"$ref": "#/definitions/ident"},
+        "query_vector_from": {"$ref": "#/definitions/ident"},
+        "binds": {"type": "array", "minItems": 1, "maxItems": 32, "items": {"type": "object"}},
+        "tokens_col": {"$ref": "#/definitions/ident"},
+        "pool_tokens": {"type": "integer", "minimum": 1, "maximum": 16000000},
+        "pool_rows_max": {"type": "integer", "minimum": 1, "maximum": 1000000},
+        "legs": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {"bm25": {"enum": ["auto", "off"]}, "vec": {"enum": ["auto", "off"]}, "memory": {"enum": ["auto", "off"]}}
+        },
+        "aspects": {
+          "type": "array", "maxItems": 32,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "terms"],
+            "properties": {
+              "id": {"$ref": "#/definitions/ident"},
+              "terms": {"type": "string", "maxLength": 512},
+              "vector_from": {"$ref": "#/definitions/ident"}
+            }
+          }
+        },
+        "rank_head": {
+          "oneOf": [
+            {"type": "integer", "minimum": 1, "maximum": 4096},
+            {"type": "string", "enum": ["auto"]}
+          ]
+        },
+        "rank_head_per_aspect": {"type": "integer", "minimum": 0, "maximum": 256},
+        "rule": {"enum": ["pp_delta", "pct_change", "cagr", "rank_within", "zscore", "share_of_total"]},
+        "value_col": {"$ref": "#/definitions/ident"},
+        "order_col": {"$ref": "#/definitions/ident"},
+        "partition": {"type": "array", "maxItems": 4, "items": {"$ref": "#/definitions/ident"}},
+        "name": {"$ref": "#/definitions/ident"},
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "from": {"enum": ["first", "last"]},
+            "to": {"enum": ["first", "last"]},
+            "periods_per_year": {"type": "integer", "minimum": 1, "maximum": 365},
+            "group": {"type": "array", "maxItems": 4, "items": {"$ref": "#/definitions/ident"}},
+            "window": {"type": "integer", "minimum": 2, "maximum": 1000}
+          }
+        },
+        "method": {"enum": ["STD", "PERCENTILE", "CORR", "REGRESS", "zscore", "cusum"]},
+        "y": {"$ref": "#/definitions/ident"},
+        "x": {"type": "array", "minItems": 1, "maxItems": 8, "items": {"$ref": "#/definitions/ident"}},
+        "p_bp": {"type": "integer", "minimum": 0, "maximum": 10000},
+        "features": {
+          "type": "array", "minItems": 1, "maxItems": 16,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["fn"],
+            "properties": {
+              "fn": {"enum": ["LAG", "LEAD", "EMA", "MAVG", "MSTD", "MSUM", "LAGRET"]},
+              "n": {"type": "integer", "minimum": 1, "maximum": 1000},
+              "alpha_bp": {"type": "integer", "minimum": 1, "maximum": 9999}
+            }
+          }
+        },
+        "asof": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["source", "on", "columns"],
+          "properties": {
+            "source": {"$ref": "#/definitions/ident"},
+            "on": {"$ref": "#/definitions/ident"},
+            "by": {"type": "array", "maxItems": 4, "items": {"$ref": "#/definitions/ident"}},
+            "columns": {"type": "array", "minItems": 1, "maxItems": 16, "items": {"$ref": "#/definitions/ident"}}
+          }
+        },
+        "period_col": {"$ref": "#/definitions/ident"},
+        "entity_col": {"$ref": "#/definitions/ident"},
+        "window": {"type": "integer"},
+        "min_stat": {"type": "integer"},
+        "dim": {"$ref": "#/definitions/ident"},
+        "from": {"oneOf": [{"type": "string"}, {"type": "integer"}]},
+        "to": {"oneOf": [{"type": "string"}, {"type": "integer"}]},
+        "measure": {"$ref": "#/definitions/ident"},
+        "numerator": {"$ref": "#/definitions/ident"},
+        "denominator": {"$ref": "#/definitions/ident"},
+        "price_col": {"$ref": "#/definitions/ident"},
+        "quantity_col": {"$ref": "#/definitions/ident"},
+        "target": {"$ref": "#/definitions/ident"},
+        "drivers": {"type": "array", "items": {"$ref": "#/definitions/ident"}},
+        "intercept": {"type": "boolean"},
+        "peer_col": {"$ref": "#/definitions/ident"},
+        "groups": {"type": "integer"},
+        "at": {"oneOf": [{"type": "string"}, {"type": "number"}]}
+      }
+    }
+  }
+}

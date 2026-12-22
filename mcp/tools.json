@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ADB agent tool inputs",
+  "tools": {
+    "ava_query": {
+      "description": "SELECT or WITH in the server session. Capped at MCP_AVA_MAX_ROWS.",
+      "input": {
+        "type": "object",
+        "required": [
+          "sql"
+        ],
+        "properties": {
+          "sql": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "ava_describe": {
+      "description": "SELECT * LIMIT 1 into a temporary table, then the visible column names and the visible row count.",
+      "input": {
+        "type": "object",
+        "required": [
+          "table"
+        ],
+        "properties": {
+          "table": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "ava_list_tables": {
+      "description": "Names from .tables. The policy binder filters the list.",
+      "input": {
+        "type": "object"
+      }
+    },
+    "ava_load": {
+      "description": "Load a file inside AVA_DATA_ROOT. Requires MCP_AVA_ALLOW_WRITE=1 and a write grant.",
+      "input": {
+        "type": "object",
+        "required": [
+          "path",
+          "name"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "fmt": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "ava_search": {
+      "description": "HYBRID_SEARCH in the server session. No tenant parameter.",
+      "input": {
+        "type": "object",
+        "required": [
+          "query_text"
+        ],
+        "properties": {
+          "query_text": {
+            "type": "string"
+          },
+          "as_of": {
+            "type": "string"
+          },
+          "top_k": {
+            "type": "integer"
+          },
+          "table": {
+            "type": "string"
+          },
+          "text_col": {
+            "type": "string"
+          },
+          "vec_col": {
+            "type": "string"
+          },
+          "query_vector": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "ava_explain": {
+      "description": "EXPLAIN CONTEXT of a Context Plan.",
+      "input": {
+        "type": "object",
+        "required": [
+          "plan"
+        ],
+        "properties": {
+          "plan": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "ava_context": {
+      "description": "Run a Context Plan as context_only and return the package and the rows.",
+      "input": {
+        "type": "object",
+        "required": [
+          "plan"
+        ],
+        "properties": {
+          "plan": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "ava_context_task": {
+      "description": "CONTEXT TASK open, state, resume, close, or graph under the session principal.",
+      "input": {
+        "type": "object",
+        "required": [
+          "action"
+        ],
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "task_id": {
+            "type": "string"
+          },
+          "request": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "ava_context_compile": {
+      "description": "CONTEXT COMPILE of a request under the session principal.",
+      "input": {
+        "type": "object",
+        "required": [
+          "request"
+        ],
+        "properties": {
+          "request": {}
+        }
+      }
+    },
+    "ava_context_expand": {
+      "description": "CONTEXT EXPAND of one tool call. A refusal is data.",
+      "input": {
+        "type": "object",
+        "required": [
+          "context_id",
+          "call"
+        ],
+        "properties": {
+          "context_id": {
+            "type": "string"
+          },
+          "call": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "ava_context_tools": {
+      "description": "CONTEXT TOOLS. The four ICP tool schemas.",
+      "input": {
+        "type": "object"
+      }
+    }
+  }
+}

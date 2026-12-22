@@ -1,0 +1,5 @@
+ADB, ADB ACE and ADB Observatory are products of Takyon Technologies.
+The Python client and JavaScript module use standard runtime facilities.
+The examples may reference separately installed products and packages.
+Third-party names identify those integrations. Each third-party package
+has its own distribution terms. No third-party runtime is bundled.

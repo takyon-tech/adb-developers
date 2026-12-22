@@ -1,0 +1,9 @@
+doc_id,title,body
+1,Resetting a device,"Hold the reset button for ten seconds until the light blinks twice, then release. The device restarts with factory settings and must be re-paired."
+2,Pairing over Bluetooth,"Open the companion app, choose Add Device, and keep the unit within one meter. Pairing completes when the light turns solid."
+3,Battery care,"Charge fully before first use. Avoid temperatures above 45C. A full charge powers roughly two weeks of normal sampling."
+4,Firmware updates,"Updates install automatically overnight when the device is charging and connected. You can trigger one manually from Settings, then Firmware."
+5,Calibration schedule,"Calibrate monthly, or whenever readings drift more than half a unit against a reference. Calibration offsets apply from the moment they are saved."
+6,Interpreting drift alerts,"A drift alert means consecutive readings moved faster than the configured threshold. Check placement and recent calibration before replacing the unit."
+7,Exporting your data,"From the dashboard choose Export, pick a date range, and download CSV. Exports include raw and calibrated readings."
+8,Warranty coverage,"Devices carry a two year limited warranty covering manufacturing defects. Water damage and unauthorized repairs are excluded."

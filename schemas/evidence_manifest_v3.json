@@ -1,0 +1,495 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AVA Evidence Manifest, version 3",
+  "type": "object",
+  "additionalProperties": false,
+  "allOf": [{"$ref": "#/definitions/walk_names"}],
+  "required": ["manifest_version", "manifest_id", "body"],
+  "properties": {
+    "manifest_version": {"const": "3"},
+    "manifest_id": {"$ref": "#/definitions/sha256"},
+    "body": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "adapter_uses", "answer", "context", "correctness", "data_versions", "listing", "memory", "model",
+        "operations", "output_schema", "pack", "package", "plan", "policy_revision", "principal",
+        "retention", "rounds", "snapshot", "spans", "task"
+      ],
+      "properties": {
+        "plan": {
+          "type": "object", "additionalProperties": false, "required": ["plan_hash", "shape_hash", "canonical_json"],
+          "properties": {
+            "plan_hash": {"$ref": "#/definitions/sha256"},
+            "shape_hash": {"$ref": "#/definitions/sha256"},
+            "canonical_json": {"type": "string", "maxLength": 262144}
+          }
+        },
+        "principal": {
+          "type": "object", "additionalProperties": false,
+          "required": ["tenant", "subject", "roles", "auth_kind", "authenticated"],
+          "properties": {
+            "tenant": {"$ref": "#/definitions/label"},
+            "subject": {"$ref": "#/definitions/label"},
+            "roles": {"type": "array", "maxItems": 64, "uniqueItems": true, "items": {"$ref": "#/definitions/label"}},
+            "auth_kind": {"enum": ["api_key", "jwt", "mtls", "in_process"]},
+            "authenticated": {"type": "boolean"}
+          }
+        },
+        "policy_revision": {"$ref": "#/definitions/label"},
+        "snapshot": {
+          "type": "object", "additionalProperties": false, "required": ["epoch", "reads", "token_version"],
+          "properties": {
+            "epoch": {"type": "integer", "minimum": 0},
+            "token_version": {"const": 1},
+            "reads": {
+              "type": "array",
+              "items": {
+                "type": "object", "additionalProperties": false,
+                "required": ["table", "version", "watermark_kind", "watermark_ms"],
+                "properties": {
+                  "table": {"type": "string", "minLength": 1, "maxLength": 128},
+                  "version": {"type": "integer", "minimum": 0},
+                  "watermark_kind": {"enum": ["none", "observed", "source"]},
+                  "watermark_ms": {"type": "integer", "minimum": -1}
+                }
+              }
+            }
+          }
+        },
+        "correctness": {
+          "type": "object", "additionalProperties": false, "required": ["declared", "deviations"],
+          "properties": {
+            "declared": {"enum": ["strict", "bounded", "exploratory"]},
+            "deviations": {
+              "type": "array", "maxItems": 64,
+              "items": {
+                "type": "object", "additionalProperties": false, "required": ["code", "path", "text"],
+                "properties": {
+                  "code": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]{1,47}$"},
+                  "path": {"type": "string", "maxLength": 256},
+                  "text": {"type": "string", "maxLength": 512}
+                }
+              }
+            }
+          }
+        },
+        "operations": {
+          "type": "array", "minItems": 1, "maxItems": 32,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["id", "op", "source", "table", "sql_hash", "ordered", "rows_authorized", "candidates", "rows_out", "result_hash"],
+            "properties": {
+              "id": {"$ref": "#/definitions/ident"},
+              "op": {"enum": ["select", "aggregate", "search", "embed", "rerank", "extract", "pool", "rank", "derive", "statistic", "timeseries"]},
+              "source": {"$ref": "#/definitions/ident"},
+              "table": {"$ref": "#/definitions/ident"},
+              "sql_hash": {"$ref": "#/definitions/sha256"},
+              "ordered": {"type": "boolean"},
+              "rows_authorized": {"type": "integer", "minimum": 0},
+              "candidates": {"type": "integer", "minimum": 0},
+              "rows_out": {"type": "integer", "minimum": 0},
+              "result_hash": {"$ref": "#/definitions/sha256"}
+            }
+          }
+        },
+        "spans": {
+          "type": "array", "maxItems": 1000,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["operation", "rank", "source_id", "source_version", "span_start", "span_end", "content_hash"],
+            "properties": {
+              "operation": {"$ref": "#/definitions/ident"},
+              "rank": {"type": "integer", "minimum": 1},
+              "source_id": {"type": "string", "minLength": 1, "maxLength": 63},
+              "source_version": {"type": "integer", "minimum": 0},
+              "span_start": {"type": "integer", "minimum": 0},
+              "span_end": {"type": "integer", "minimum": 0},
+              "content_hash": {"$ref": "#/definitions/sha256"},
+              "kept_ranges": {
+                "type": "array", "maxItems": 64,
+                "items": {
+                  "type": "object", "additionalProperties": false, "required": ["start", "end"],
+                  "properties": {
+                    "start": {"type": "integer", "minimum": 0},
+                    "end": {"type": "integer", "minimum": 0}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "adapter_uses": {
+          "type": "array", "maxItems": 256,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["operation", "kind", "endpoint", "model_revision", "input_hash", "output_hash"],
+            "properties": {
+              "operation": {"$ref": "#/definitions/ident"},
+              "kind": {"enum": ["embed", "rerank", "extract", "rank"]},
+              "endpoint": {"$ref": "#/definitions/label"},
+              "model_revision": {"$ref": "#/definitions/label"},
+              "input_hash": {"$ref": "#/definitions/sha256"},
+              "output_hash": {"$ref": "#/definitions/sha256"}
+            }
+          }
+        },
+        "context": {
+          "type": "object", "additionalProperties": false,
+          "required": ["context_hash", "n_operations", "n_rows", "n_spans"],
+          "properties": {
+            "context_hash": {"$ref": "#/definitions/sha256"},
+            "n_operations": {"type": "integer", "minimum": 1},
+            "n_rows": {"type": "integer", "minimum": 0},
+            "n_spans": {"type": "integer", "minimum": 0}
+          }
+        },
+        "output_schema": {
+          "type": "object", "additionalProperties": false, "required": ["name"],
+          "properties": {
+            "name": {"$ref": "#/definitions/ident"},
+            "revision": {"type": "integer", "minimum": 1}
+          }
+        },
+        "retention": {
+          "type": "object", "additionalProperties": false, "required": ["class"],
+          "properties": {"class": {"$ref": "#/definitions/ident"}}
+        },
+        "pack": {
+          "type": "object", "additionalProperties": false,
+          "required": ["pack_hash", "counter", "budget", "tokens", "coverage_bp", "span_coverage_bp", "protected_coverage_bp"],
+          "properties": {
+            "pack_hash": {"$ref": "#/definitions/sha_or_empty"},
+            "counter": {"$ref": "#/definitions/label_or_empty"},
+            "budget": {"type": "integer", "minimum": 0},
+            "bytes": {"type": "integer", "minimum": 0},
+            "tokens": {"type": "integer", "minimum": 0},
+            "coverage_bp": {"type": "integer", "minimum": 0, "maximum": 10000},
+            "span_coverage_bp": {"type": "integer", "minimum": 0, "maximum": 10000},
+            "protected_coverage_bp": {"type": "integer", "minimum": 0, "maximum": 10000}
+          }
+        },
+        "listing": {
+          "type": "object", "additionalProperties": false, "required": ["id", "template_hash"],
+          "properties": {
+            "id": {"$ref": "#/definitions/sha_or_empty"},
+            "template_hash": {"$ref": "#/definitions/sha_or_empty"}
+          }
+        },
+        "task": {
+          "type": "object", "additionalProperties": false,
+          "required": ["template_id", "listing_id", "template_hash", "route", "task_id", "task_class", "accounting"],
+          "properties": {
+            "template_id": {"$ref": "#/definitions/ident_or_empty"},
+            "listing_id": {"$ref": "#/definitions/sha_or_empty"},
+            "template_hash": {"$ref": "#/definitions/sha_or_empty"},
+            "pack_hash": {"$ref": "#/definitions/sha_or_empty"},
+            "task_id": {"$ref": "#/definitions/label_or_empty"},
+            "task_class": {"$ref": "#/definitions/ident_or_empty"},
+            "accounting": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "addressable_tokens": {"type": "integer", "minimum": -1},
+                "processed_tokens": {"type": "integer", "minimum": 0},
+                "task_class": {"enum": ["computational", "research", "full_attention"]},
+                "active_tokens": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["calls", "sum"],
+                  "properties": {
+                    "sum": {"type": "integer", "minimum": 0},
+                    "calls": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": ["call_id", "prompt_tokens", "provider_reported"],
+                        "properties": {
+                          "call_id": {"type": "string", "minLength": 1, "maxLength": 128},
+                          "prompt_tokens": {"type": "integer", "minimum": 0},
+                          "provider_reported": {"type": "boolean"}
+                        }
+                      }
+                    }
+                  }
+                },
+                "answer_quality": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["verification", "rubric"],
+                  "properties": {
+                    "verification": {"enum": ["", "pass", "pass_with_flags", "fail"]},
+                    "rubric": {"type": ["integer", "null"]}
+                  }
+                }
+              },
+              "dependencies": {
+                "addressable_tokens": ["processed_tokens", "active_tokens", "answer_quality", "task_class"],
+                "processed_tokens": ["addressable_tokens", "active_tokens", "answer_quality", "task_class"],
+                "active_tokens": ["addressable_tokens", "processed_tokens", "answer_quality", "task_class"],
+                "answer_quality": ["addressable_tokens", "processed_tokens", "active_tokens", "task_class"],
+                "task_class": ["addressable_tokens", "processed_tokens", "active_tokens", "answer_quality"]
+              }
+            },
+            "route": {"$ref": "#/definitions/route"}
+          }
+        },
+        "package": {
+          "type": "object", "additionalProperties": false,
+          "required": ["context_id", "package_hash", "sections", "selector", "aspects", "conflicts", "graph_hash", "calibration_revision", "source_registry_revision"],
+          "properties": {
+            "context_id": {"$ref": "#/definitions/label_or_empty"},
+            "package_hash": {"$ref": "#/definitions/sha_or_empty"},
+            "graph_hash": {"$ref": "#/definitions/sha_or_empty"},
+            "calibration_revision": {"$ref": "#/definitions/label_or_empty"},
+            "source_registry_revision": {"$ref": "#/definitions/label_or_empty"},
+            "conflicts": {"type": "integer", "minimum": 0},
+            "sections": {
+              "type": "array",
+              "items": {
+                "type": "object", "additionalProperties": false,
+                "required": ["section", "allocated", "used"],
+                "properties": {
+                  "section": {"$ref": "#/definitions/ident"},
+                  "allocated": {"type": "integer", "minimum": 0},
+                  "used": {"type": "integer", "minimum": 0}
+                }
+              }
+            },
+            "selector": {
+              "type": "object", "additionalProperties": false,
+              "required": ["pool_tokens", "considered", "selected", "dropped"],
+              "properties": {
+                "pool_tokens": {"type": "integer", "minimum": 0},
+                "considered": {"type": "integer", "minimum": 0},
+                "selected": {"type": "integer", "minimum": 0},
+                "dropped": {
+                  "type": "array",
+                  "items": {
+                    "type": "object", "additionalProperties": false, "required": ["reason", "n"],
+                    "properties": {
+                      "reason": {"$ref": "#/definitions/ident"},
+                      "n": {"type": "integer", "minimum": 0}
+                    }
+                  }
+                }
+              }
+            },
+            "aspects": {
+              "type": "array",
+              "items": {
+                "type": "object", "additionalProperties": false,
+                "required": ["aspect", "required", "covered", "items"],
+                "properties": {
+                  "aspect": {"$ref": "#/definitions/ident"},
+                  "required": {"type": "boolean"},
+                  "covered": {"type": "boolean"},
+                  "items": {"type": "array", "items": {"$ref": "#/definitions/label"}}
+                }
+              }
+            }
+          }
+        },
+        "rounds": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["round", "delta_package_hash", "tool_calls", "plan_hashes"],
+            "properties": {
+              "round": {"type": "integer", "minimum": 0},
+              "delta_package_hash": {"$ref": "#/definitions/sha_or_empty"},
+              "plan_hashes": {"type": "array", "items": {"$ref": "#/definitions/sha256"}},
+              "tool_calls": {
+                "type": "array",
+                "items": {
+                  "type": "object", "additionalProperties": false,
+                  "required": ["tool", "args_hash", "outcome"],
+                  "properties": {
+                    "tool": {"$ref": "#/definitions/ident"},
+                    "args_hash": {"$ref": "#/definitions/sha256"},
+                    "outcome": {"$ref": "#/definitions/label"}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "model": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["call", "adapter", "endpoint", "model_revision", "region", "layout", "instruction_block_hash", "request_hash"],
+            "properties": {
+              "call": {"type": "integer", "minimum": 0},
+              "adapter": {"$ref": "#/definitions/ident"},
+              "endpoint": {"$ref": "#/definitions/label"},
+              "model_revision": {"$ref": "#/definitions/label"},
+              "region": {"$ref": "#/definitions/label_or_empty"},
+              "layout": {"$ref": "#/definitions/ident"},
+              "instruction_block_hash": {"$ref": "#/definitions/sha_or_empty"},
+              "request_hash": {"$ref": "#/definitions/sha256"}
+            }
+          }
+        },
+        "role_uses": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["role", "impl", "model", "revision", "runtime", "threads", "input_hash", "output_hash", "tokens_in", "tokens_out", "work_class"],
+            "properties": {
+              "role": {"$ref": "#/definitions/ident"},
+              "impl": {"$ref": "#/definitions/label"},
+              "model": {"$ref": "#/definitions/label_or_empty"},
+              "revision": {"$ref": "#/definitions/label_or_empty"},
+              "runtime": {"$ref": "#/definitions/ident"},
+              "threads": {"type": "integer", "minimum": 0},
+              "input_hash": {"$ref": "#/definitions/sha256"},
+              "output_hash": {"$ref": "#/definitions/sha256"},
+              "tokens_in": {"type": "integer", "minimum": 0},
+              "tokens_out": {"type": "integer", "minimum": 0},
+              "work_class": {"$ref": "#/definitions/ident"},
+              "artifact_id": {"$ref": "#/definitions/label"}
+            }
+          }
+        },
+        "answer": {
+          "type": "object", "additionalProperties": false,
+          "required": ["answer_hash", "outcome", "violations", "repairs"],
+          "properties": {
+            "answer_hash": {"$ref": "#/definitions/sha_or_empty"},
+            "artifact_id": {"$ref": "#/definitions/label"},
+            "outcome": {"enum": ["", "pass", "pass_with_flags", "fail"]},
+            "repairs": {"type": "integer", "minimum": 0},
+            "violations": {
+              "type": "array",
+              "items": {
+                "type": "object", "additionalProperties": false, "required": ["code", "path"],
+                "properties": {
+                  "code": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]{1,47}$"},
+                  "path": {"type": "string", "maxLength": 256}
+                }
+              }
+            }
+          }
+        },
+        "memory": {
+          "type": "object", "additionalProperties": false, "required": ["reads", "writes"],
+          "properties": {
+            "reads": {
+              "type": "array",
+              "items": {
+                "type": "object", "additionalProperties": false, "required": ["id", "state"],
+                "properties": {
+                  "id": {"$ref": "#/definitions/label"},
+                  "state": {"$ref": "#/definitions/label"},
+                  "included": {"type": "boolean"},
+                  "reason": {"$ref": "#/definitions/label_or_empty"}
+                }
+              }
+            },
+            "writes": {
+              "type": "array",
+              "items": {
+                "type": "object", "additionalProperties": false, "required": ["id", "class"],
+                "properties": {
+                  "id": {"$ref": "#/definitions/label"},
+                  "class": {"$ref": "#/definitions/label"},
+                  "origin": {"$ref": "#/definitions/label"}
+                }
+              }
+            }
+          }
+        },
+        "data_versions": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["table", "durable_version", "durability", "watermark_ms", "watermark_kind"],
+            "properties": {
+              "table": {"$ref": "#/definitions/ident"},
+              "durable_version": {"$ref": "#/definitions/label_or_empty"},
+              "durability": {"enum": ["RAM", "SPLAY", "PARTED", "STREAM_FLUSHED", "UNKNOWN"]},
+              "watermark_ms": {"type": "integer", "minimum": -1},
+              "watermark_kind": {"$ref": "#/definitions/label_or_empty"}
+            }
+          }
+        },
+        "investigation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "drivers", "max_cycles", "cycles", "stop_reason", "theta", "epsilon", "k", "delta_f",
+            "nodes", "refused", "budgets_used", "defaults"
+          ],
+          "properties": {
+            "drivers": {"type": "array", "maxItems": 16, "items": {"$ref": "#/definitions/label"}},
+            "max_cycles": {"type": "integer", "minimum": 1, "maximum": 100},
+            "cycles": {"type": "integer", "minimum": 0, "maximum": 100},
+            "stop_reason": {"enum": ["sufficient", "budget", "diminishing", "no_proposals"]},
+            "theta": {"$ref": "#/definitions/label"},
+            "epsilon": {"$ref": "#/definitions/label"},
+            "k": {"type": "integer", "minimum": 1, "maximum": 100},
+            "delta_f": {"type": "array", "maxItems": 100, "items": {"$ref": "#/definitions/label"}},
+            "nodes": {"type": "integer", "minimum": 0},
+            "refused": {"type": "integer", "minimum": 0},
+            "budgets_used": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["wall_ms", "adapter_calls", "resident_tokens", "rows_scanned"],
+              "properties": {
+                "wall_ms": {"type": "integer", "minimum": 0},
+                "adapter_calls": {"type": "integer", "minimum": 0},
+                "resident_tokens": {"type": "integer", "minimum": 0},
+                "rows_scanned": {"type": "integer", "minimum": 0}
+              }
+            },
+            "defaults": {"type": "array", "maxItems": 8, "items": {"$ref": "#/definitions/label"}}
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "walk_names": {
+      "propertyNames": {"not": {"pattern": "effective"}},
+      "additionalProperties": {"$ref": "#/definitions/walk_names"},
+      "items": {"$ref": "#/definitions/walk_names"}
+    },
+    "ident": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$"},
+    "ident_or_empty": {"anyOf": [{"const": ""}, {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$"}]},
+    "label": {"type": "string", "pattern": "^[A-Za-z0-9_.:@-]{1,128}$"},
+    "label_or_empty": {"anyOf": [{"const": ""}, {"type": "string", "pattern": "^[A-Za-z0-9_.:@-]{1,128}$"}]},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "sha_or_empty": {"anyOf": [{"const": ""}, {"type": "string", "pattern": "^[0-9a-f]{64}$"}]},
+    "route": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "resolution", "listing_id", "publisher", "template_hash", "task", "score_bp", "threshold_bp",
+        "candidates", "skipped_no_embedding", "skipped_stale_embedding", "skipped_unreadable",
+        "embed_endpoint", "embed_model_revision", "mode", "mode_reason", "known_at", "known_at_source",
+        "aspect_plan_hash"
+      ],
+      "properties": {
+        "resolution": {"$ref": "#/definitions/label_or_empty"},
+        "listing_id": {"$ref": "#/definitions/label_or_empty"},
+        "publisher": {"$ref": "#/definitions/label_or_empty"},
+        "template_hash": {"$ref": "#/definitions/label_or_empty"},
+        "task": {"$ref": "#/definitions/label_or_empty"},
+        "score_bp": {"type": "integer", "minimum": -100000, "maximum": 100000},
+        "threshold_bp": {"type": "integer", "minimum": -100000, "maximum": 100000},
+        "candidates": {"type": "integer", "minimum": 0},
+        "skipped_no_embedding": {"type": "integer", "minimum": 0},
+        "skipped_stale_embedding": {"type": "integer", "minimum": 0},
+        "skipped_unreadable": {"type": "integer", "minimum": 0},
+        "embed_endpoint": {"$ref": "#/definitions/label_or_empty"},
+        "embed_model_revision": {"$ref": "#/definitions/label_or_empty"},
+        "mode": {"$ref": "#/definitions/label_or_empty"},
+        "mode_reason": {"$ref": "#/definitions/label_or_empty"},
+        "known_at": {"$ref": "#/definitions/label_or_empty"},
+        "known_at_source": {"$ref": "#/definitions/label_or_empty"},
+        "aspect_plan_hash": {"$ref": "#/definitions/label_or_empty"}
+      }
+    }
+  }
+}

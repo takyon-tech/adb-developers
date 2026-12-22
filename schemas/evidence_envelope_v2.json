@@ -1,0 +1,68 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AVA Evidence Manifest envelope, version 2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["envelope_version", "manifest_id", "run_id", "created_ms", "duration_ms", "engine_version", "into", "usage"],
+  "properties": {
+    "envelope_version": {"const": "2"},
+    "manifest_id": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "run_id": {"type": "string", "pattern": "^[0-9a-f]{8}-[0-9a-f]{8}-[0-9a-f]{8}$"},
+    "created_ms": {"type": "integer", "minimum": 0},
+    "duration_ms": {"type": "integer", "minimum": 0},
+    "engine_version": {"type": "string", "maxLength": 64},
+    "into": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$"},
+    "analysis": {"type": "boolean"},
+    "cache": {
+      "type": "array",
+      "maxItems": 1024,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["operation", "cache", "decision", "reason"],
+        "properties": {
+          "operation": {"type": "string", "maxLength": 64},
+          "cache": {"enum": ["candidates", "evidence", "adapter"]},
+          "decision": {"enum": ["hit", "miss", "bypass", "stored", "not_stored"]},
+          "reason": {"type": "string", "maxLength": 64}
+        }
+      }
+    },
+    "adapter_attempts": {
+      "type": "array",
+      "maxItems": 1024,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["attempt_id", "operation", "status", "tokens_in", "tokens_out", "error"],
+        "properties": {
+          "attempt_id": {"type": "string", "maxLength": 64},
+          "operation": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$"},
+          "status": {"type": "integer"},
+          "tokens_in": {"type": "integer", "minimum": 0},
+          "tokens_out": {"type": "integer", "minimum": 0},
+          "error": {"type": "string", "maxLength": 1024}
+        }
+      }
+    },
+    "usage": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1024,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["call", "request_hash", "prompt_tokens", "completion_tokens", "provider_reported", "cost_micro_usd", "raw_response_hash"],
+        "properties": {
+          "call": {"type": "integer", "minimum": 0},
+          "request_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "prompt_tokens": {"type": "integer", "minimum": 0},
+          "completion_tokens": {"type": "integer", "minimum": 0},
+          "provider_reported": {"type": "boolean"},
+          "cost_micro_usd": {"type": "integer", "minimum": 0},
+          "raw_response_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        }
+      }
+    }
+  }
+}
