@@ -1,0 +1,5 @@
+lib <- dyn.load("query.so")
+row_count <- function(sql) .Call(getNativeSymbolInfo("adb_row_count", lib), sql)
+count <- row_count("SELECT 7 AS n")
+stopifnot(identical(count, 1L))
+cat("ADB returned", count, "row\n")

@@ -1,5 +1,7 @@
 # Context and evidence
 
+[Browse 36 ACE operations](ace.md) or [download the ACE route reference](../openapi/ace-v1.json).
+
 A plan names the data, requested operations, correctness requirements and response format. ADB ACE evaluates it under an authenticated principal. An application can retain the manifest ID alongside its own request ID and inspect the evidence later.
 
 1. Run `python examples/offline_plan.py > sales-plan.json`. Inspect the source alias, three-row bound and context-only output.

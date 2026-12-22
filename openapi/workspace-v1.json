@@ -1,0 +1,7039 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ADB Observatory route reference",
+    "version": "1.2.1-rc.2",
+    "description": "Only entries with x-contract=preview have reviewed request and response schemas. Other entries document routing, not a stability or access guarantee. Field hints are partial. Access requires a compatible deployment and authorization. Cookie writes may require X-CSRF-TOKEN."
+  },
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "paths": {
+    "/api/auth/login": {
+      "post": {
+        "operationId": "login",
+        "summary": "Start a cookie session",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Login"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Invalid request, authentication, permission, missing resource, quota or service error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "auth"
+        ],
+        "x-contract": "preview"
+      }
+    },
+    "/api/auth/logout": {
+      "post": {
+        "operationId": "logout",
+        "summary": "End a cookie session",
+        "security": [
+          {
+            "cookieAuth": [],
+            "csrfToken": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ack"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Invalid request, authentication, permission, missing resource, quota or service error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "auth"
+        ],
+        "x-contract": "preview"
+      }
+    },
+    "/api/auth/me": {
+      "get": {
+        "operationId": "get_api_auth_me",
+        "summary": "Me",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "auth"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/api/auth/password": {
+      "post": {
+        "operationId": "post_api_auth_password",
+        "summary": "Change password",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "new_password",
+            "old_password",
+            "password"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "auth"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/api/auth/refresh": {
+      "post": {
+        "operationId": "post_api_auth_refresh",
+        "summary": "Refresh",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "auth"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "get_health",
+        "summary": "Health",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-access-check": "deployment policy",
+        "tags": [
+          "health"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/ready": {
+      "get": {
+        "operationId": "get_ready",
+        "summary": "Ready",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-access-check": "deployment policy",
+        "tags": [
+          "health"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/ready/licensed": {
+      "get": {
+        "operationId": "get_ready_licensed",
+        "summary": "Licensed ready",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-access-check": "deployment policy",
+        "tags": [
+          "health"
+        ],
+        "x-contract": "operational"
+      }
+    },
+    "/v1/admin/audit": {
+      "get": {
+        "operationId": "get_v1_admin_audit",
+        "summary": "Audit export",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "query": [
+            "limit"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "admin"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/admin/costs": {
+      "get": {
+        "operationId": "get_v1_admin_costs",
+        "summary": "Costs",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "query": [
+            "window"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "admin"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/admin/license": {
+      "get": {
+        "operationId": "get_v1_admin_license",
+        "summary": "License details",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "admin"
+        ],
+        "x-contract": "operational"
+      }
+    },
+    "/v1/admin/queries/{qid}": {
+      "get": {
+        "operationId": "get_v1_admin_queries_qid",
+        "summary": "Query lookup",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "qid",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "admin"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/admin/users": {
+      "get": {
+        "operationId": "get_v1_admin_users",
+        "summary": "Users list",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "admin"
+        ],
+        "x-contract": "workspace-internal"
+      },
+      "post": {
+        "operationId": "post_v1_admin_users",
+        "summary": "Users create",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "email",
+            "password",
+            "role",
+            "username"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "admin"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/admin/users/{username}": {
+      "patch": {
+        "operationId": "patch_v1_admin_users_username",
+        "summary": "Users patch",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "is_active"
+          ]
+        },
+        "parameters": [
+          {
+            "name": "username",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "admin"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/ai/budget": {
+      "post": {
+        "operationId": "post_v1_ai_budget",
+        "summary": "Budget",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "token_model"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "ai"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/ai/chunk": {
+      "post": {
+        "operationId": "post_v1_ai_chunk",
+        "summary": "Chunk",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "ai"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/ai/corpus": {
+      "get": {
+        "operationId": "get_v1_ai_corpus",
+        "summary": "Corpus",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "ai"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/ai/embed": {
+      "post": {
+        "operationId": "post_v1_ai_embed",
+        "summary": "Embed",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "table",
+            "text_col"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "ai"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/ai/enrich": {
+      "post": {
+        "operationId": "post_v1_ai_enrich",
+        "summary": "Enrich",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "kind",
+            "model",
+            "schema",
+            "verb"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "ai"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/ai/hybrid": {
+      "post": {
+        "operationId": "post_v1_ai_hybrid",
+        "summary": "Hybrid",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "query",
+            "table",
+            "top"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "ai"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/ai/keep_hits": {
+      "post": {
+        "operationId": "post_v1_ai_keep_hits",
+        "summary": "Keep hits",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "top"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "ai"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/ai/prompts": {
+      "get": {
+        "operationId": "get_v1_ai_prompts",
+        "summary": "Prompts list",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "ai"
+        ],
+        "x-contract": "workspace-internal"
+      },
+      "post": {
+        "operationId": "post_v1_ai_prompts",
+        "summary": "Prompts create",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "instructions",
+            "name",
+            "pipeline"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "ai"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/ai/prompts/{pid}": {
+      "delete": {
+        "operationId": "delete_v1_ai_prompts_pid",
+        "summary": "Prompts delete",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "pid",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "ai"
+        ],
+        "x-contract": "workspace-internal"
+      },
+      "patch": {
+        "operationId": "patch_v1_ai_prompts_pid",
+        "summary": "Prompts patch",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "instructions",
+            "name"
+          ]
+        },
+        "parameters": [
+          {
+            "name": "pid",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "ai"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/ai/retrieve": {
+      "post": {
+        "operationId": "post_v1_ai_retrieve",
+        "summary": "Retrieve",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "instructions",
+            "max_tokens_in",
+            "method",
+            "query",
+            "table",
+            "threadId",
+            "thread_id",
+            "top"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "ai"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/ai/runs": {
+      "get": {
+        "operationId": "get_v1_ai_runs",
+        "summary": "Runs list",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "ai"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/ai/runs/{run_id}": {
+      "get": {
+        "operationId": "get_v1_ai_runs_run_id",
+        "summary": "Runs one",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "ai"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/ai/session": {
+      "get": {
+        "operationId": "get_v1_ai_session",
+        "summary": "Session get",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "ai"
+        ],
+        "x-contract": "workspace-internal"
+      },
+      "put": {
+        "operationId": "put_v1_ai_session",
+        "summary": "Session put",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "ai"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/ai/traces": {
+      "get": {
+        "operationId": "get_v1_ai_traces",
+        "summary": "Traces",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "ai"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/analyses": {
+      "get": {
+        "operationId": "get_v1_analyses",
+        "summary": "List analyses",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "analyses"
+        ],
+        "x-contract": "workspace-internal"
+      },
+      "post": {
+        "operationId": "post_v1_analyses",
+        "summary": "Create analysis",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "name"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "analyses"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/analyses/{aid}": {
+      "delete": {
+        "operationId": "delete_v1_analyses_aid",
+        "summary": "Delete analysis",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "aid",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "analyses"
+        ],
+        "x-contract": "workspace-internal"
+      },
+      "get": {
+        "operationId": "get_v1_analyses_aid",
+        "summary": "Get analysis",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "aid",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "analyses"
+        ],
+        "x-contract": "workspace-internal"
+      },
+      "patch": {
+        "operationId": "patch_v1_analyses_aid",
+        "summary": "Patch analysis",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "aid",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "analyses"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/analyses/{aid}/share": {
+      "delete": {
+        "operationId": "delete_v1_analyses_aid_share",
+        "summary": "Unshare analysis",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "query": [
+            "grantee"
+          ],
+          "json": [
+            "grantee"
+          ]
+        },
+        "parameters": [
+          {
+            "name": "aid",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "analyses"
+        ],
+        "x-contract": "workspace-internal"
+      },
+      "get": {
+        "operationId": "get_v1_analyses_aid_share",
+        "summary": "List analysis shares",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "aid",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "analyses"
+        ],
+        "x-contract": "workspace-internal"
+      },
+      "post": {
+        "operationId": "post_v1_analyses_aid_share",
+        "summary": "Share analysis",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "can_edit",
+            "grantee",
+            "username"
+          ]
+        },
+        "parameters": [
+          {
+            "name": "aid",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "analyses"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/ask": {
+      "post": {
+        "operationId": "post_v1_ask",
+        "summary": "Ask ava",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "q",
+            "question"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "ask"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/billing": {
+      "get": {
+        "operationId": "get_v1_billing",
+        "summary": "Billing",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "query": [
+            "window"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "billing"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/catalog/hydrate": {
+      "post": {
+        "operationId": "post_v1_catalog_hydrate",
+        "summary": "Hydrate pins",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "ident"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "catalog"
+        ],
+        "x-contract": "deployment"
+      }
+    },
+    "/v1/catalog/lake": {
+      "get": {
+        "operationId": "get_v1_catalog_lake",
+        "summary": "List catalog lake",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "catalog"
+        ],
+        "x-contract": "deployment"
+      }
+    },
+    "/v1/catalog/load": {
+      "post": {
+        "operationId": "post_v1_catalog_load",
+        "summary": "Load object",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "catalog"
+        ],
+        "x-contract": "deployment"
+      }
+    },
+    "/v1/catalog/pins": {
+      "get": {
+        "operationId": "get_v1_catalog_pins",
+        "summary": "Get pins",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "catalog"
+        ],
+        "x-contract": "deployment"
+      }
+    },
+    "/v1/catalog/preload": {
+      "get": {
+        "operationId": "get_v1_catalog_preload",
+        "summary": "Get preload",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "catalog"
+        ],
+        "x-contract": "deployment"
+      },
+      "put": {
+        "operationId": "put_v1_catalog_preload",
+        "summary": "Put preload",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "enabled",
+            "sql"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "catalog"
+        ],
+        "x-contract": "deployment"
+      }
+    },
+    "/v1/catalog/stats": {
+      "get": {
+        "operationId": "get_v1_catalog_stats",
+        "summary": "Catalog stats",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "catalog"
+        ],
+        "x-contract": "deployment"
+      }
+    },
+    "/v1/catalog/system/attach": {
+      "post": {
+        "operationId": "post_v1_catalog_system_attach",
+        "summary": "Attach system catalog",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "cap"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "catalog"
+        ],
+        "x-contract": "deployment"
+      }
+    },
+    "/v1/catalog/tables": {
+      "get": {
+        "operationId": "tables",
+        "summary": "List visible tables",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Tables"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Invalid request, authentication, permission, missing resource, quota or service error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "catalog"
+        ],
+        "x-contract": "preview"
+      }
+    },
+    "/v1/catalog/tables/{name}": {
+      "delete": {
+        "operationId": "delete_v1_catalog_tables_name",
+        "summary": "Drop table",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "catalog"
+        ],
+        "x-contract": "deployment"
+      },
+      "get": {
+        "operationId": "describe",
+        "summary": "Inspect visible columns and row count",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Table"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Invalid request, authentication, permission, missing resource, quota or service error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "catalog"
+        ],
+        "x-contract": "preview"
+      }
+    },
+    "/v1/catalog/tables/{name}/pin": {
+      "delete": {
+        "operationId": "delete_v1_catalog_tables_name_pin",
+        "summary": "Unpin table",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "catalog"
+        ],
+        "x-contract": "deployment"
+      },
+      "post": {
+        "operationId": "post_v1_catalog_tables_name_pin",
+        "summary": "Pin table",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "catalog"
+        ],
+        "x-contract": "deployment"
+      }
+    },
+    "/v1/catalog/tables/{name}/preview": {
+      "get": {
+        "operationId": "get_v1_catalog_tables_name_preview",
+        "summary": "Preview table",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "query": [
+            "limit"
+          ]
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "catalog"
+        ],
+        "x-contract": "deployment"
+      }
+    },
+    "/v1/catalog/tables/{name}/save": {
+      "post": {
+        "operationId": "post_v1_catalog_tables_name_save",
+        "summary": "Save table to lake",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "catalog"
+        ],
+        "x-contract": "deployment"
+      }
+    },
+    "/v1/cells": {
+      "get": {
+        "operationId": "get_v1_cells",
+        "summary": "Cells",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "cells"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/chat/cancel": {
+      "post": {
+        "operationId": "post_v1_chat_cancel",
+        "summary": "Chat cancel",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "threadId",
+            "thread_id"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "chat"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/chat/commands": {
+      "get": {
+        "operationId": "get_v1_chat_commands",
+        "summary": "Chat commands",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "query": [
+            "mode"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "chat"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/chat/completions": {
+      "post": {
+        "operationId": "post_v1_chat_completions",
+        "summary": "Chat completions",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "chat"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/chat/confirm": {
+      "post": {
+        "operationId": "post_v1_chat_confirm",
+        "summary": "Chat confirm",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "threadId",
+            "thread_id"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "chat"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/chat/pending": {
+      "get": {
+        "operationId": "get_v1_chat_pending",
+        "summary": "Chat pending",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "query": [
+            "threadId",
+            "thread_id"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "chat"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/chat/retrieve": {
+      "post": {
+        "operationId": "post_v1_chat_retrieve",
+        "summary": "Chat retrieve",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "chat"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/chat/status": {
+      "get": {
+        "operationId": "get_v1_chat_status",
+        "summary": "Chat status",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "chat"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/chat/threads": {
+      "get": {
+        "operationId": "get_v1_chat_threads",
+        "summary": "Threads list",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "query": [
+            "status"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "chat"
+        ],
+        "x-contract": "workspace-internal"
+      },
+      "post": {
+        "operationId": "post_v1_chat_threads",
+        "summary": "Threads create",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "mode",
+            "model",
+            "title"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "chat"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/chat/threads/{thread_id}": {
+      "delete": {
+        "operationId": "delete_v1_chat_threads_thread_id",
+        "summary": "Threads delete",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "thread_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "chat"
+        ],
+        "x-contract": "workspace-internal"
+      },
+      "get": {
+        "operationId": "get_v1_chat_threads_thread_id",
+        "summary": "Threads get",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "thread_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "chat"
+        ],
+        "x-contract": "workspace-internal"
+      },
+      "patch": {
+        "operationId": "patch_v1_chat_threads_thread_id",
+        "summary": "Threads patch",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "mode",
+            "model",
+            "status",
+            "title"
+          ]
+        },
+        "parameters": [
+          {
+            "name": "thread_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "chat"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/chat/threads/{thread_id}/messages": {
+      "delete": {
+        "operationId": "delete_v1_chat_threads_thread_id_messages",
+        "summary": "Threads clear messages",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "thread_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "chat"
+        ],
+        "x-contract": "workspace-internal"
+      },
+      "post": {
+        "operationId": "post_v1_chat_threads_thread_id_messages",
+        "summary": "Threads append",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "messages"
+          ]
+        },
+        "parameters": [
+          {
+            "name": "thread_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "chat"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/compute-pools": {
+      "get": {
+        "operationId": "get_v1_compute_pools",
+        "summary": "Compute pools",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "compute-pools"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/connections": {
+      "get": {
+        "operationId": "get_v1_connections",
+        "summary": "List conns",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "connections"
+        ],
+        "x-contract": "workspace-internal"
+      },
+      "post": {
+        "operationId": "post_v1_connections",
+        "summary": "Create conn",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "api_token",
+            "bearer_token",
+            "dbname",
+            "dbuser",
+            "endpoint",
+            "host",
+            "kind",
+            "name",
+            "password",
+            "port",
+            "share"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "connections"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/connections/kinds": {
+      "get": {
+        "operationId": "get_v1_connections_kinds",
+        "summary": "List kinds",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "connections"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/connections/oauth/{kind}/callback": {
+      "get": {
+        "operationId": "get_v1_connections_oauth_kind_callback",
+        "summary": "Oauth callback",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "query": [
+            "code",
+            "error",
+            "state"
+          ]
+        },
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "connections"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/connections/oauth/{kind}/start": {
+      "post": {
+        "operationId": "post_v1_connections_oauth_kind_start",
+        "summary": "Oauth start",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "host",
+            "instance",
+            "name",
+            "org"
+          ]
+        },
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "connections"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/connections/probe": {
+      "post": {
+        "operationId": "post_v1_connections_probe",
+        "summary": "Probe",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "api_token",
+            "bearer_token",
+            "dbname",
+            "dbuser",
+            "endpoint",
+            "host",
+            "kind",
+            "password",
+            "port"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "connections"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/connections/runners": {
+      "get": {
+        "operationId": "get_v1_connections_runners",
+        "summary": "List runners",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "connections"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/connections/runners/{connector_id}": {
+      "get": {
+        "operationId": "get_v1_connections_runners_connector_id",
+        "summary": "Get runner",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "connector_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "connections"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/connections/runners/{connector_id}/start": {
+      "post": {
+        "operationId": "post_v1_connections_runners_connector_id_start",
+        "summary": "Start runner",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "connector_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "connections"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/connections/{cid}": {
+      "delete": {
+        "operationId": "delete_v1_connections_cid",
+        "summary": "Delete conn",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "cid",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "connections"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/connections/{cid}/columns": {
+      "get": {
+        "operationId": "get_v1_connections_cid_columns",
+        "summary": "Columns",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "query": [
+            "object",
+            "object_id",
+            "table"
+          ]
+        },
+        "parameters": [
+          {
+            "name": "cid",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "connections"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/connections/{cid}/import": {
+      "post": {
+        "operationId": "post_v1_connections_cid_import",
+        "summary": "Import table",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "date_from",
+            "date_to",
+            "ident",
+            "object",
+            "object_id",
+            "table"
+          ]
+        },
+        "parameters": [
+          {
+            "name": "cid",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "connections"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/connections/{cid}/objects": {
+      "get": {
+        "operationId": "get_v1_connections_cid_objects",
+        "summary": "Objects",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "query": [
+            "prefix"
+          ]
+        },
+        "parameters": [
+          {
+            "name": "cid",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "connections"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/connections/{cid}/preview": {
+      "get": {
+        "operationId": "get_v1_connections_cid_preview",
+        "summary": "Preview",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "query": [
+            "object",
+            "object_id",
+            "table"
+          ]
+        },
+        "parameters": [
+          {
+            "name": "cid",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "connections"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/connections/{cid}/test": {
+      "post": {
+        "operationId": "post_v1_connections_cid_test",
+        "summary": "Test conn",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "password"
+          ]
+        },
+        "parameters": [
+          {
+            "name": "cid",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "connections"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/context/explain": {
+      "post": {
+        "operationId": "explainContext",
+        "summary": "Explain a plan without executing it",
+        "security": [
+          {
+            "cookieAuth": [],
+            "csrfToken": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Inspection"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Invalid request, authentication, permission, missing resource, quota or service error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "context"
+        ],
+        "x-contract": "preview"
+      }
+    },
+    "/v1/context/manifests/{manifest_id}": {
+      "get": {
+        "operationId": "manifest",
+        "summary": "Read evidence or a deletion status",
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "manifest_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Manifest"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Invalid request, authentication, permission, missing resource, quota or service error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "context"
+        ],
+        "x-contract": "preview"
+      }
+    },
+    "/v1/context/manifests/{manifest_id}/evidence": {
+      "get": {
+        "operationId": "get_v1_context_manifests_manifest_id_evidence",
+        "summary": "Get evidence",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "query": [
+            "limit",
+            "offset"
+          ]
+        },
+        "parameters": [
+          {
+            "name": "manifest_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "x-access-check": "workspace authentication",
+        "tags": [
+          "context"
+        ],
+        "x-contract": "deployment"
+      }
+    },
+    "/v1/context/manifests/{manifest_id}/explain": {
+      "get": {
+        "operationId": "get_v1_context_manifests_manifest_id_explain",
+        "summary": "Get explain",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "manifest_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "x-access-check": "workspace authentication",
+        "tags": [
+          "context"
+        ],
+        "x-contract": "deployment"
+      }
+    },
+    "/v1/context/manifests/{manifest_id}/outcome": {
+      "post": {
+        "operationId": "post_v1_context_manifests_manifest_id_outcome",
+        "summary": "Post outcome",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "manifest_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "x-access-check": "workspace authentication",
+        "tags": [
+          "context"
+        ],
+        "x-contract": "deployment"
+      }
+    },
+    "/v1/context/manifests/{manifest_id}/outcomes": {
+      "get": {
+        "operationId": "get_v1_context_manifests_manifest_id_outcomes",
+        "summary": "Get outcomes",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "manifest_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "x-access-check": "workspace authentication",
+        "tags": [
+          "context"
+        ],
+        "x-contract": "deployment"
+      }
+    },
+    "/v1/context/manifests/{manifest_id}/plan": {
+      "get": {
+        "operationId": "get_v1_context_manifests_manifest_id_plan",
+        "summary": "Get plan",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "manifest_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "x-access-check": "workspace authentication",
+        "tags": [
+          "context"
+        ],
+        "x-contract": "deployment"
+      }
+    },
+    "/v1/context/manifests/{manifest_id}/runs": {
+      "get": {
+        "operationId": "get_v1_context_manifests_manifest_id_runs",
+        "summary": "Get manifest runs",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "manifest_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "x-access-check": "workspace authentication",
+        "tags": [
+          "context"
+        ],
+        "x-contract": "deployment"
+      }
+    },
+    "/v1/context/manifests/{manifest_id}/sources": {
+      "get": {
+        "operationId": "get_v1_context_manifests_manifest_id_sources",
+        "summary": "Get sources",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "manifest_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "x-access-check": "workspace authentication",
+        "tags": [
+          "context"
+        ],
+        "x-contract": "deployment"
+      }
+    },
+    "/v1/context/manifests/{manifest_id}/trace": {
+      "get": {
+        "operationId": "get_v1_context_manifests_manifest_id_trace",
+        "summary": "Get trace",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "manifest_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "x-access-check": "workspace authentication",
+        "tags": [
+          "context"
+        ],
+        "x-contract": "deployment"
+      }
+    },
+    "/v1/context/manifests/{manifest_id}/why": {
+      "get": {
+        "operationId": "get_v1_context_manifests_manifest_id_why",
+        "summary": "Get manifest why",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "query": [
+            "limit"
+          ]
+        },
+        "parameters": [
+          {
+            "name": "manifest_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "x-access-check": "workspace authentication",
+        "tags": [
+          "context"
+        ],
+        "x-contract": "deployment"
+      }
+    },
+    "/v1/context/plans": {
+      "get": {
+        "operationId": "get_v1_context_plans",
+        "summary": "Get plans",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "x-access-check": "workspace authentication",
+        "tags": [
+          "context"
+        ],
+        "x-contract": "deployment"
+      },
+      "post": {
+        "operationId": "post_v1_context_plans",
+        "summary": "Post plan",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "name",
+            "plan"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "x-access-check": "workspace authentication",
+        "tags": [
+          "context"
+        ],
+        "x-contract": "deployment"
+      }
+    },
+    "/v1/context/plans/explain": {
+      "post": {
+        "operationId": "post_v1_context_plans_explain",
+        "summary": "Post explain",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "x-access-check": "workspace authentication",
+        "tags": [
+          "context"
+        ],
+        "x-contract": "deployment"
+      }
+    },
+    "/v1/context/plans/validate": {
+      "post": {
+        "operationId": "post_v1_context_plans_validate",
+        "summary": "Post validate",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "x-access-check": "workspace authentication",
+        "tags": [
+          "context"
+        ],
+        "x-contract": "deployment"
+      }
+    },
+    "/v1/context/plans/{name}": {
+      "delete": {
+        "operationId": "delete_v1_context_plans_name",
+        "summary": "Delete plan",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "x-access-check": "workspace authentication",
+        "tags": [
+          "context"
+        ],
+        "x-contract": "deployment"
+      },
+      "get": {
+        "operationId": "get_v1_context_plans_name",
+        "summary": "Get plan",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "x-access-check": "workspace authentication",
+        "tags": [
+          "context"
+        ],
+        "x-contract": "deployment"
+      }
+    },
+    "/v1/context/replay": {
+      "post": {
+        "operationId": "post_v1_context_replay",
+        "summary": "Post replay",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "manifest_id"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "x-access-check": "workspace authentication",
+        "tags": [
+          "context"
+        ],
+        "x-contract": "deployment"
+      }
+    },
+    "/v1/context/run": {
+      "post": {
+        "operationId": "runContext",
+        "summary": "Run a context plan under the caller’s identity",
+        "security": [
+          {
+            "cookieAuth": [],
+            "csrfToken": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Check registered before using the manifest. A failed registration does not roll back the run.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Summary"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Invalid request, authentication, permission, missing resource, quota or service error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "context"
+        ],
+        "x-contract": "preview"
+      }
+    },
+    "/v1/context/runs": {
+      "get": {
+        "operationId": "get_v1_context_runs",
+        "summary": "Get runs",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "query": [
+            "before",
+            "limit",
+            "scope"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "x-access-check": "workspace authentication",
+        "tags": [
+          "context"
+        ],
+        "x-contract": "deployment"
+      }
+    },
+    "/v1/context/subscriptions": {
+      "get": {
+        "operationId": "get_v1_context_subscriptions",
+        "summary": "List subscriptions",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "x-access-check": "workspace authentication",
+        "tags": [
+          "context"
+        ],
+        "x-contract": "deployment"
+      },
+      "post": {
+        "operationId": "post_v1_context_subscriptions",
+        "summary": "Open subscription",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "key",
+            "manifest_id",
+            "view"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "x-access-check": "workspace authentication",
+        "tags": [
+          "context"
+        ],
+        "x-contract": "deployment"
+      }
+    },
+    "/v1/context/subscriptions/{subscription_id}": {
+      "delete": {
+        "operationId": "delete_v1_context_subscriptions_subscription_id",
+        "summary": "Close subscription",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "subscription_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "x-access-check": "workspace authentication",
+        "tags": [
+          "context"
+        ],
+        "x-contract": "deployment"
+      }
+    },
+    "/v1/context/subscriptions/{subscription_id}/events": {
+      "get": {
+        "operationId": "get_v1_context_subscriptions_subscription_id_events",
+        "summary": "Stream subscription",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "subscription_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "x-access-check": "workspace authentication",
+        "tags": [
+          "context"
+        ],
+        "x-contract": "deployment"
+      }
+    },
+    "/v1/context/subscriptions/{subscription_id}/notices": {
+      "get": {
+        "operationId": "get_v1_context_subscriptions_subscription_id_notices",
+        "summary": "Poll subscription",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "query": [
+            "since"
+          ]
+        },
+        "parameters": [
+          {
+            "name": "subscription_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "x-access-check": "workspace authentication",
+        "tags": [
+          "context"
+        ],
+        "x-contract": "deployment"
+      }
+    },
+    "/v1/context/validate": {
+      "post": {
+        "operationId": "validateContext",
+        "summary": "Validate a context plan",
+        "security": [
+          {
+            "cookieAuth": [],
+            "csrfToken": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Inspection"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Invalid request, authentication, permission, missing resource, quota or service error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "context"
+        ],
+        "x-contract": "preview"
+      }
+    },
+    "/v1/context/views": {
+      "get": {
+        "operationId": "get_v1_context_views",
+        "summary": "Get views",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "x-access-check": "workspace authentication",
+        "tags": [
+          "context"
+        ],
+        "x-contract": "deployment"
+      },
+      "post": {
+        "operationId": "post_v1_context_views",
+        "summary": "Post view",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "name",
+            "partition_column",
+            "refresh",
+            "select_text"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "x-access-check": "workspace authentication",
+        "tags": [
+          "context"
+        ],
+        "x-contract": "deployment"
+      }
+    },
+    "/v1/context/views/{name}": {
+      "delete": {
+        "operationId": "delete_v1_context_views_name",
+        "summary": "Delete view",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "name"
+          ]
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "x-access-check": "workspace authentication",
+        "tags": [
+          "context"
+        ],
+        "x-contract": "deployment"
+      },
+      "get": {
+        "operationId": "get_v1_context_views_name",
+        "summary": "Get view",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "x-access-check": "workspace authentication",
+        "tags": [
+          "context"
+        ],
+        "x-contract": "deployment"
+      }
+    },
+    "/v1/context/views/{name}/admission": {
+      "get": {
+        "operationId": "get_v1_context_views_name_admission",
+        "summary": "Get admission",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "x-access-check": "workspace authentication",
+        "tags": [
+          "context"
+        ],
+        "x-contract": "deployment"
+      }
+    },
+    "/v1/context/views/{name}/changes": {
+      "get": {
+        "operationId": "get_v1_context_views_name_changes",
+        "summary": "Get changes",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "query": [
+            "limit",
+            "since"
+          ]
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "x-access-check": "workspace authentication",
+        "tags": [
+          "context"
+        ],
+        "x-contract": "deployment"
+      }
+    },
+    "/v1/context/views/{name}/late": {
+      "get": {
+        "operationId": "get_v1_context_views_name_late",
+        "summary": "Get late",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "query": [
+            "limit"
+          ]
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "x-access-check": "workspace authentication",
+        "tags": [
+          "context"
+        ],
+        "x-contract": "deployment"
+      }
+    },
+    "/v1/context/views/{name}/partitions": {
+      "get": {
+        "operationId": "get_v1_context_views_name_partitions",
+        "summary": "Get partitions",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "query": [
+            "limit",
+            "offset"
+          ]
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "x-access-check": "workspace authentication",
+        "tags": [
+          "context"
+        ],
+        "x-contract": "deployment"
+      }
+    },
+    "/v1/context/views/{name}/refresh": {
+      "post": {
+        "operationId": "post_v1_context_views_name_refresh",
+        "summary": "Post refresh",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "x-access-check": "workspace authentication",
+        "tags": [
+          "context"
+        ],
+        "x-contract": "deployment"
+      }
+    },
+    "/v1/context/views/{name}/why": {
+      "get": {
+        "operationId": "get_v1_context_views_name_why",
+        "summary": "Get why",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "query": [
+            "key",
+            "limit",
+            "since"
+          ]
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "x-access-check": "workspace authentication",
+        "tags": [
+          "context"
+        ],
+        "x-contract": "deployment"
+      }
+    },
+    "/v1/deployment": {
+      "get": {
+        "operationId": "get_v1_deployment",
+        "summary": "Deployment view",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "deployment"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/evaluations": {
+      "get": {
+        "operationId": "get_v1_evaluations",
+        "summary": "Get evaluations",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "x-access-check": "workspace authentication",
+        "tags": [
+          "evaluations"
+        ],
+        "x-contract": "deployment"
+      },
+      "post": {
+        "operationId": "post_v1_evaluations",
+        "summary": "Post evaluation",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "directory"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "x-access-check": "workspace authentication",
+        "tags": [
+          "evaluations"
+        ],
+        "x-contract": "deployment"
+      }
+    },
+    "/v1/evaluations/compare": {
+      "get": {
+        "operationId": "get_v1_evaluations_compare",
+        "summary": "Get compare",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "query": [
+            "left",
+            "right"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "x-access-check": "workspace authentication",
+        "tags": [
+          "evaluations"
+        ],
+        "x-contract": "deployment"
+      }
+    },
+    "/v1/evaluations/{run_id}": {
+      "get": {
+        "operationId": "get_v1_evaluations_run_id",
+        "summary": "Get evaluation",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "x-access-check": "workspace authentication",
+        "tags": [
+          "evaluations"
+        ],
+        "x-contract": "deployment"
+      }
+    },
+    "/v1/git/credential": {
+      "delete": {
+        "operationId": "delete_v1_git_credential",
+        "summary": "Credential delete",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "git"
+        ],
+        "x-contract": "workspace-internal"
+      },
+      "get": {
+        "operationId": "get_v1_git_credential",
+        "summary": "Credential get",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "git"
+        ],
+        "x-contract": "workspace-internal"
+      },
+      "put": {
+        "operationId": "put_v1_git_credential",
+        "summary": "Credential put",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "login",
+            "token"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "git"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/git/repos": {
+      "get": {
+        "operationId": "get_v1_git_repos",
+        "summary": "Repos list",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "git"
+        ],
+        "x-contract": "workspace-internal"
+      },
+      "post": {
+        "operationId": "post_v1_git_repos",
+        "summary": "Repos clone",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "branch",
+            "name",
+            "url"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "git"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/git/repos/{slug}": {
+      "delete": {
+        "operationId": "delete_v1_git_repos_slug",
+        "summary": "Repos delete",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "git"
+        ],
+        "x-contract": "workspace-internal"
+      },
+      "get": {
+        "operationId": "get_v1_git_repos_slug",
+        "summary": "Repos one",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "git"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/git/repos/{slug}/branches": {
+      "get": {
+        "operationId": "get_v1_git_repos_slug_branches",
+        "summary": "Repos branches",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "git"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/git/repos/{slug}/checkout": {
+      "post": {
+        "operationId": "post_v1_git_repos_slug_checkout",
+        "summary": "Repos checkout",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "branch",
+            "create"
+          ]
+        },
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "git"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/git/repos/{slug}/commit": {
+      "post": {
+        "operationId": "post_v1_git_repos_slug_commit",
+        "summary": "Repos commit",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "message",
+            "paths"
+          ]
+        },
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "git"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/git/repos/{slug}/log": {
+      "get": {
+        "operationId": "get_v1_git_repos_slug_log",
+        "summary": "Repos log",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "git"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/git/repos/{slug}/pull": {
+      "post": {
+        "operationId": "post_v1_git_repos_slug_pull",
+        "summary": "Repos pull",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "git"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/git/repos/{slug}/push": {
+      "post": {
+        "operationId": "post_v1_git_repos_slug_push",
+        "summary": "Repos push",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "git"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/jobs": {
+      "get": {
+        "operationId": "get_v1_jobs",
+        "summary": "Jobs list",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "jobs"
+        ],
+        "x-contract": "deployment"
+      },
+      "post": {
+        "operationId": "post_v1_jobs",
+        "summary": "Jobs create",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "name",
+            "schedule",
+            "sql",
+            "warehouse_id"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "jobs"
+        ],
+        "x-contract": "deployment"
+      }
+    },
+    "/v1/jobs/{jid}/run": {
+      "post": {
+        "operationId": "post_v1_jobs_jid_run",
+        "summary": "Jobs run",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "jid",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "jobs"
+        ],
+        "x-contract": "deployment"
+      }
+    },
+    "/v1/lake": {
+      "get": {
+        "operationId": "get_v1_lake",
+        "summary": "List lake",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "lake"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/lake/hydrate": {
+      "post": {
+        "operationId": "post_v1_lake_hydrate",
+        "summary": "Hydrate lake",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "key"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "lake"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/marketplace": {
+      "get": {
+        "operationId": "get_v1_marketplace",
+        "summary": "Overview",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "marketplace"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/marketplace/listings/{listing_id}/connect": {
+      "post": {
+        "operationId": "post_v1_marketplace_listings_listing_id_connect",
+        "summary": "Connect listing",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "name",
+            "profile",
+            "share"
+          ]
+        },
+        "parameters": [
+          {
+            "name": "listing_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "marketplace"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/marketplace/listings/{listing_id}/request": {
+      "post": {
+        "operationId": "post_v1_marketplace_listings_listing_id_request",
+        "summary": "Request listing",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "company",
+            "note"
+          ]
+        },
+        "parameters": [
+          {
+            "name": "listing_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "marketplace"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/platform": {
+      "get": {
+        "operationId": "get_v1_platform",
+        "summary": "Platform",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "platform"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/policy/simulate": {
+      "post": {
+        "operationId": "post_v1_policy_simulate",
+        "summary": "Post simulate",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "document",
+            "in_force",
+            "subject",
+            "tenant"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "x-access-check": "workspace authentication",
+        "tags": [
+          "policy"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/runs": {
+      "delete": {
+        "operationId": "delete_v1_runs",
+        "summary": "Runs clear",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "runs"
+        ],
+        "x-contract": "workspace-internal"
+      },
+      "get": {
+        "operationId": "get_v1_runs",
+        "summary": "Runs",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "runs"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/sessions": {
+      "get": {
+        "operationId": "get_v1_sessions",
+        "summary": "List sessions",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "sessions"
+        ],
+        "x-contract": "deployment"
+      },
+      "post": {
+        "operationId": "bindSession",
+        "summary": "Bind the authenticated caller to a workspace session",
+        "security": [
+          {
+            "cookieAuth": [],
+            "csrfToken": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Bind"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Invalid request, authentication, permission, missing resource, quota or service error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "sessions"
+        ],
+        "x-contract": "preview"
+      }
+    },
+    "/v1/sessions/{session_id}": {
+      "delete": {
+        "operationId": "delete_v1_sessions_session_id",
+        "summary": "Reset session",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "query": [
+            "graceful",
+            "respawn"
+          ],
+          "json": [
+            "graceful",
+            "respawn"
+          ]
+        },
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "sessions"
+        ],
+        "x-contract": "deployment"
+      },
+      "get": {
+        "operationId": "get_v1_sessions_session_id",
+        "summary": "Get session",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "query": [
+            "ensure"
+          ]
+        },
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "sessions"
+        ],
+        "x-contract": "deployment"
+      }
+    },
+    "/v1/sessions/{session_id}/explain": {
+      "post": {
+        "operationId": "post_v1_sessions_session_id_explain",
+        "summary": "Explain sql",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "sql"
+          ]
+        },
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "sessions"
+        ],
+        "x-contract": "deployment"
+      }
+    },
+    "/v1/sessions/{session_id}/queries": {
+      "post": {
+        "operationId": "execute",
+        "summary": "Execute parameterized SQL and return the first result page",
+        "security": [
+          {
+            "cookieAuth": [],
+            "csrfToken": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Query"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Invalid request, authentication, permission, missing resource, quota or service error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "sessions"
+        ],
+        "x-contract": "preview"
+      }
+    },
+    "/v1/sessions/{session_id}/queries/{query_id}": {
+      "get": {
+        "operationId": "page",
+        "summary": "Read the next page of an owned query",
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "query_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Invalid request, authentication, permission, missing resource, quota or service error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "sessions"
+        ],
+        "x-contract": "preview"
+      }
+    },
+    "/v1/sessions/{session_id}/queries/{query_id}/cancel": {
+      "post": {
+        "operationId": "cancel",
+        "summary": "Request cancellation of a running query",
+        "security": [
+          {
+            "cookieAuth": [],
+            "csrfToken": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "query_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Cancel"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Invalid request, authentication, permission, missing resource, quota or service error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "sessions"
+        ],
+        "x-contract": "preview"
+      }
+    },
+    "/v1/sessions/{session_id}/queries/{query_id}/status": {
+      "get": {
+        "operationId": "get_v1_sessions_session_id_queries_query_id_status",
+        "summary": "Query status",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "name": "query_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "sessions"
+        ],
+        "x-contract": "deployment"
+      }
+    },
+    "/v1/settings": {
+      "get": {
+        "operationId": "get_v1_settings",
+        "summary": "Get settings",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "settings"
+        ],
+        "x-contract": "workspace-internal"
+      },
+      "patch": {
+        "operationId": "patch_v1_settings",
+        "summary": "Patch settings",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "cwd",
+            "max_rows"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "settings"
+        ],
+        "x-contract": "workspace-internal"
+      },
+      "post": {
+        "operationId": "post_v1_settings",
+        "summary": "Patch settings",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "cwd",
+            "max_rows"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "settings"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/shares": {
+      "get": {
+        "operationId": "get_v1_shares",
+        "summary": "Overview",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "shares"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/shares/listings": {
+      "post": {
+        "operationId": "post_v1_shares_listings",
+        "summary": "Create listing",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "blurb",
+            "pack_id",
+            "title",
+            "visibility"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "shares"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/shares/listings/{listing_id}/request": {
+      "post": {
+        "operationId": "post_v1_shares_listings_listing_id_request",
+        "summary": "Request listing",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "listing_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "shares"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/shares/opensharing/pull": {
+      "post": {
+        "operationId": "post_v1_shares_opensharing_pull",
+        "summary": "Pull opensharing",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "connection_id",
+            "profile",
+            "schema",
+            "share",
+            "table"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "shares"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/shares/opensharing/test": {
+      "post": {
+        "operationId": "post_v1_shares_opensharing_test",
+        "summary": "Test opensharing",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "profile"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "shares"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/shares/packs": {
+      "post": {
+        "operationId": "post_v1_shares_packs",
+        "summary": "Create pack",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "as_of",
+            "expires_at",
+            "name",
+            "tables",
+            "tenant"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "shares"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/shares/packs/{pack_id}": {
+      "delete": {
+        "operationId": "delete_v1_shares_packs_pack_id",
+        "summary": "Delete pack",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "pack_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "shares"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/shares/packs/{pack_id}/grants": {
+      "delete": {
+        "operationId": "delete_v1_shares_packs_pack_id_grants",
+        "summary": "Revoke pack",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "query": [
+            "grantee"
+          ]
+        },
+        "parameters": [
+          {
+            "name": "pack_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "shares"
+        ],
+        "x-contract": "workspace-internal"
+      },
+      "post": {
+        "operationId": "post_v1_shares_packs_pack_id_grants",
+        "summary": "Grant pack",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "grantee"
+          ]
+        },
+        "parameters": [
+          {
+            "name": "pack_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "shares"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/shares/packs/{pack_id}/import": {
+      "post": {
+        "operationId": "post_v1_shares_packs_pack_id_import",
+        "summary": "Import pack",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "pack_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "shares"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/shares/requests/{request_id}/approve": {
+      "post": {
+        "operationId": "post_v1_shares_requests_request_id_approve",
+        "summary": "Approve request",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "shares"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/shares/requests/{request_id}/reject": {
+      "post": {
+        "operationId": "post_v1_shares_requests_request_id_reject",
+        "summary": "Reject request",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "shares"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/snippets": {
+      "get": {
+        "operationId": "get_v1_snippets",
+        "summary": "Snippets get",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "snippets"
+        ],
+        "x-contract": "workspace-internal"
+      },
+      "post": {
+        "operationId": "post_v1_snippets",
+        "summary": "Snippets post",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "name",
+            "sql"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "snippets"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/snippets/{sid}": {
+      "delete": {
+        "operationId": "delete_v1_snippets_sid",
+        "summary": "Snippets delete",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "sid",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "snippets"
+        ],
+        "x-contract": "workspace-internal"
+      },
+      "get": {
+        "operationId": "get_v1_snippets_sid",
+        "summary": "Snippets one",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "sid",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "snippets"
+        ],
+        "x-contract": "workspace-internal"
+      },
+      "patch": {
+        "operationId": "patch_v1_snippets_sid",
+        "summary": "Snippets patch",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "name",
+            "sql"
+          ]
+        },
+        "parameters": [
+          {
+            "name": "sid",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "snippets"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/sso": {
+      "get": {
+        "operationId": "get_v1_sso",
+        "summary": "Sso",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "sso"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/storage": {
+      "get": {
+        "operationId": "get_v1_storage",
+        "summary": "List storage",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "query": [
+            "path"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "storage"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/storage/file": {
+      "delete": {
+        "operationId": "delete_v1_storage_file",
+        "summary": "Delete",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "query": [
+            "path"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "storage"
+        ],
+        "x-contract": "workspace-internal"
+      },
+      "get": {
+        "operationId": "get_v1_storage_file",
+        "summary": "Download",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "query": [
+            "path"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "storage"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/storage/load": {
+      "post": {
+        "operationId": "post_v1_storage_load",
+        "summary": "Load stored",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "delimiter",
+            "format",
+            "header",
+            "ident",
+            "path"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "storage"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/storage/mkdir": {
+      "post": {
+        "operationId": "post_v1_storage_mkdir",
+        "summary": "Mkdir",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "path"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "storage"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/storage/preview": {
+      "get": {
+        "operationId": "get_v1_storage_preview",
+        "summary": "Preview storage",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "query": [
+            "path"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "storage"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/storage/rename": {
+      "post": {
+        "operationId": "post_v1_storage_rename",
+        "summary": "Rename storage",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "dest",
+            "name",
+            "path"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "storage"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/storage/tree": {
+      "get": {
+        "operationId": "get_v1_storage_tree",
+        "summary": "Tree storage",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "storage"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/storage/upload": {
+      "post": {
+        "operationId": "post_v1_storage_upload",
+        "summary": "Upload",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "storage"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/usage": {
+      "get": {
+        "operationId": "get_v1_usage",
+        "summary": "Get usage",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "query": [
+            "user",
+            "window"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "usage"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/usage/price-book": {
+      "get": {
+        "operationId": "get_v1_usage_price_book",
+        "summary": "Get price book",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "usage"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/usage/quotas": {
+      "get": {
+        "operationId": "get_v1_usage_quotas",
+        "summary": "Get quotas",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "query": [
+            "end",
+            "start",
+            "tenant"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "x-access-check": "workspace authentication",
+        "tags": [
+          "usage"
+        ],
+        "x-contract": "workspace-internal"
+      },
+      "put": {
+        "operationId": "put_v1_usage_quotas",
+        "summary": "Put quota",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "action",
+            "limit",
+            "meter",
+            "window"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "x-access-check": "workspace authentication",
+        "tags": [
+          "usage"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/warehouses": {
+      "get": {
+        "operationId": "get_v1_warehouses",
+        "summary": "List wh",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "warehouses"
+        ],
+        "x-contract": "workspace-internal"
+      },
+      "post": {
+        "operationId": "post_v1_warehouses",
+        "summary": "Create wh",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "auto_resume",
+            "auto_suspend_sec",
+            "comment",
+            "engine",
+            "name",
+            "size"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "warehouses"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/warehouses/sizes": {
+      "get": {
+        "operationId": "get_v1_warehouses_sizes",
+        "summary": "Sizes",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "warehouses"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/warehouses/{wid}": {
+      "delete": {
+        "operationId": "delete_v1_warehouses_wid",
+        "summary": "Delete wh",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "wid",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "warehouses"
+        ],
+        "x-contract": "workspace-internal"
+      },
+      "get": {
+        "operationId": "get_v1_warehouses_wid",
+        "summary": "Get wh",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "wid",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "warehouses"
+        ],
+        "x-contract": "workspace-internal"
+      },
+      "patch": {
+        "operationId": "patch_v1_warehouses_wid",
+        "summary": "Patch wh",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "wid",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "warehouses"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/warehouses/{wid}/acl": {
+      "delete": {
+        "operationId": "delete_v1_warehouses_wid_acl",
+        "summary": "Del acl",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "query": [
+            "username"
+          ]
+        },
+        "parameters": [
+          {
+            "name": "wid",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "warehouses"
+        ],
+        "x-contract": "workspace-internal"
+      },
+      "get": {
+        "operationId": "get_v1_warehouses_wid_acl",
+        "summary": "Get acl",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "wid",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "warehouses"
+        ],
+        "x-contract": "workspace-internal"
+      },
+      "post": {
+        "operationId": "post_v1_warehouses_wid_acl",
+        "summary": "Put acl",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "perm",
+            "username"
+          ]
+        },
+        "parameters": [
+          {
+            "name": "wid",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "warehouses"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/warehouses/{wid}/pause": {
+      "post": {
+        "operationId": "post_v1_warehouses_wid_pause",
+        "summary": "Stop wh",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "wid",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "warehouses"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/warehouses/{wid}/resize": {
+      "post": {
+        "operationId": "post_v1_warehouses_wid_resize",
+        "summary": "Resize wh",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "wid",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "warehouses"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/warehouses/{wid}/start": {
+      "post": {
+        "operationId": "post_v1_warehouses_wid_start",
+        "summary": "Start wh",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "wid",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "warehouses"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/warehouses/{wid}/status": {
+      "get": {
+        "operationId": "get_v1_warehouses_wid_status",
+        "summary": "Status wh",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "wid",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "warehouses"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/warehouses/{wid}/stop": {
+      "post": {
+        "operationId": "post_v1_warehouses_wid_stop",
+        "summary": "Stop wh",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "wid",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "warehouses"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/worksheets": {
+      "get": {
+        "operationId": "get_v1_worksheets",
+        "summary": "List sheets",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "worksheets"
+        ],
+        "x-contract": "workspace-internal"
+      },
+      "post": {
+        "operationId": "post_v1_worksheets",
+        "summary": "Create sheet",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "name",
+            "params_json",
+            "sql",
+            "viz_json"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "worksheets"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/worksheets/export-sql": {
+      "post": {
+        "operationId": "post_v1_worksheets_export_sql",
+        "summary": "Export tab sql",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "name",
+            "sql"
+          ]
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "worksheets"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/worksheets/{sheet_id}": {
+      "delete": {
+        "operationId": "delete_v1_worksheets_sheet_id",
+        "summary": "Delete sheet",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "sheet_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "worksheets"
+        ],
+        "x-contract": "workspace-internal"
+      },
+      "get": {
+        "operationId": "get_v1_worksheets_sheet_id",
+        "summary": "Get sheet",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "sheet_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "worksheets"
+        ],
+        "x-contract": "workspace-internal"
+      },
+      "patch": {
+        "operationId": "patch_v1_worksheets_sheet_id",
+        "summary": "Patch sheet",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "name",
+            "params_json",
+            "sql",
+            "viz_json"
+          ]
+        },
+        "parameters": [
+          {
+            "name": "sheet_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "worksheets"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/worksheets/{sheet_id}/share": {
+      "delete": {
+        "operationId": "delete_v1_worksheets_sheet_id_share",
+        "summary": "Unshare sheet",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "query": [
+            "grantee"
+          ],
+          "json": [
+            "grantee"
+          ]
+        },
+        "parameters": [
+          {
+            "name": "sheet_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "worksheets"
+        ],
+        "x-contract": "workspace-internal"
+      },
+      "get": {
+        "operationId": "get_v1_worksheets_sheet_id_share",
+        "summary": "List shares",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "sheet_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "worksheets"
+        ],
+        "x-contract": "workspace-internal"
+      },
+      "post": {
+        "operationId": "post_v1_worksheets_sheet_id_share",
+        "summary": "Share sheet",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "x-observed-fields": {
+          "json": [
+            "can_edit",
+            "grantee",
+            "username"
+          ]
+        },
+        "parameters": [
+          {
+            "name": "sheet_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "worksheets"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    },
+    "/v1/worksheets/{sheet_id}/to-files": {
+      "post": {
+        "operationId": "post_v1_worksheets_sheet_id_to_files",
+        "summary": "Worksheet to files",
+        "responses": {
+          "default": {
+            "description": "Deployment-specific response. Check status and content type."
+          }
+        },
+        "parameters": [
+          {
+            "name": "sheet_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-access-check": "workspace JWT",
+        "tags": [
+          "worksheets"
+        ],
+        "x-contract": "workspace-internal"
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      },
+      "cookieAuth": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "access_token_cookie"
+      },
+      "csrfToken": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-CSRF-TOKEN"
+      }
+    },
+    "schemas": {
+      "Login": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string",
+            "minLength": 1
+          },
+          "password": {
+            "type": "string",
+            "minLength": 1,
+            "format": "password",
+            "writeOnly": true
+          }
+        },
+        "required": [
+          "username",
+          "password"
+        ]
+      },
+      "LoginResult": {
+        "type": "object",
+        "properties": {
+          "user": {
+            "type": "object",
+            "properties": {
+              "username": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string"
+              }
+            }
+          },
+          "role": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "user"
+        ]
+      },
+      "Bind": {
+        "type": "object",
+        "properties": {
+          "warehouse_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "Session": {
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "warehouse_id": {
+            "type": "string"
+          },
+          "warehouse_state": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id"
+        ]
+      },
+      "Query": {
+        "type": "object",
+        "properties": {
+          "sql": {
+            "type": "string",
+            "minLength": 1
+          },
+          "params": {
+            "oneOf": [
+              {
+                "type": "array",
+                "items": {}
+              },
+              {
+                "type": "object"
+              }
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "sql"
+        ]
+      },
+      "Page": {
+        "type": "object",
+        "properties": {
+          "query_id": {
+            "type": "string"
+          },
+          "columns": {
+            "type": "array",
+            "items": {}
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {}
+            }
+          },
+          "total_rows": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "page": {
+            "type": "object",
+            "properties": {
+              "offset": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "limit": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "next_offset": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "Cancel": {
+        "type": "object",
+        "properties": {
+          "cancelled": {
+            "type": "boolean"
+          },
+          "query_id": {
+            "type": "string"
+          }
+        }
+      },
+      "Tables": {
+        "type": "object",
+        "properties": {
+          "tables": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "nrows": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "table_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "total_rows": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "tables"
+        ]
+      },
+      "Table": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "columns": {
+            "type": "array",
+            "items": {}
+          },
+          "nrows": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "columns"
+        ]
+      },
+      "Plan": {
+        "type": "object",
+        "description": "See schemas/context_plan_v1.json for the full plan schema.",
+        "properties": {
+          "plan_version": {
+            "const": "1"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "principal": {
+            "type": "object"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "operations": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "response": {
+            "type": "object"
+          },
+          "requirements": {
+            "type": "object"
+          }
+        }
+      },
+      "PlanRequest": {
+        "type": "object",
+        "properties": {
+          "plan": {
+            "$ref": "#/components/schemas/Plan"
+          }
+        },
+        "required": [
+          "plan"
+        ]
+      },
+      "RunRequest": {
+        "type": "object",
+        "properties": {
+          "plan": {
+            "$ref": "#/components/schemas/Plan"
+          },
+          "into": {
+            "type": "string",
+            "description": "Optional legacy hint. Read the returned output table names. The current workspace chooses destinations."
+          }
+        },
+        "required": [
+          "plan"
+        ]
+      },
+      "Inspection": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "executable": {
+            "const": false
+          },
+          "sql": {
+            "type": "null"
+          },
+          "rows": {
+            "type": "array",
+            "items": {}
+          },
+          "plan_hash": {
+            "type": "string"
+          },
+          "valid": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "executable",
+          "sql"
+        ]
+      },
+      "Summary": {
+        "type": "object",
+        "properties": {
+          "manifest_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "plan_hash": {
+            "type": "string"
+          },
+          "context_hash": {
+            "type": "string"
+          },
+          "snapshot": {
+            "oneOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "into": {
+            "type": "string"
+          },
+          "run_id": {
+            "type": "string"
+          },
+          "tables": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "registered": {
+            "type": "boolean"
+          },
+          "deviations": {
+            "type": "array",
+            "items": {}
+          }
+        },
+        "required": [
+          "manifest_id",
+          "plan_hash",
+          "context_hash",
+          "snapshot"
+        ]
+      },
+      "Manifest": {
+        "type": "object",
+        "properties": {
+          "manifest_id": {
+            "type": "string"
+          },
+          "body": {
+            "type": "object"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string"
+                  },
+                  "message": {
+                    "type": "string"
+                  },
+                  "query_id": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "msg": {
+            "type": "string"
+          }
+        }
+      },
+      "Ack": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

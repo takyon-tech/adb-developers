@@ -1,8 +1,24 @@
 # Build with ADB
 
-Query an ADB Observatory workspace from Python or JavaScript. Use ADB ACE to select the data an application needs for one request, inspect the plan and retrieve its evidence.
+Use **ADB Observatory** over HTTPS or run SQL in your process with **ADB Core**. **ADB ACE** builds governed context for applications and agents. Start with the interface your application uses.
 
-**Developer preview · v1.2.1-rc.1** · [API contract](openapi/adb-v1.json) · [Integrations](docs/integrations.md) · [Compatibility](docs/compatibility.md) · [Release notes](CHANGELOG.md)
+[Download v1.2.1-rc.2](https://github.com/takyon-tech/adb-developers/releases/tag/v1.2.1-rc.2) · [What was tested](docs/compatibility.md) · [Release notes](CHANGELOG.md)
+
+| Interface | What you can use |
+|---|---|
+| C and C++ | [35 exported functions](native/functions.md), [headers, session and result examples](native/README.md) |
+| Native Python | [89 avapy callables](native/avapy.md) and a [runtime check](native/check.py) |
+| Python SDKs | [Embedded ava and ava_stream](embedded-python/README.md) for CPython 3.9 · [Remote ava-client](python/README.txt) for Python 3.9+ |
+| REST | [221 operations](docs/workspace.md) · [Full route reference](openapi/workspace-v1.json) · [12 typed operations](openapi/adb-v1.json) · [How to call them](docs/operations.md) |
+| ADB ACE | [36 context operations](docs/ace.md) included in REST · [Plan, run and inspect evidence](docs/context.md) |
+| MCP | [11 tool schemas](mcp/tools.json) · [Discover tools on an existing session](mcp/README.md) |
+| JDBC and Java | [JDBC JAR](https://github.com/takyon-tech/adb-developers/releases/download/v1.2.1-rc.2/ava-jdbc-1.2.1rc2.jar) · [Driver source and build](drivers/README.md#jdbc-and-java) · [Java query](bindings/java/Query.java) |
+| C# and R | [.NET 8 example](bindings/csharp/Program.cs) · [R bridge](bindings/r/query.R) · [Build instructions](drivers/README.md#c-and-r) · [Existing SDKs](bindings/README.md) |
+| ODBC and ADBC | [ODBC direct query](drivers/README.md#odbc) · [ADBC stream diagnostic](drivers/README.md#adbc) · [Known gaps](drivers/README.md) |
+| Third-party connections | [66 entries in seven families](docs/connectors.md) · [Configuration schemas](connectors/catalog.json) · [List and preview data](connectors/README.md) |
+| JavaScript and TypeScript | [Server-side client](javascript/client.mjs) · [Types](javascript/client.d.mts) · [Integrations](docs/integrations.md) |
+
+The remote SDK needs an authorized workspace for live queries. Native examples require an installed ADB runtime. The download contains SDKs, headers, JDBC source, reference files and examples. Engine binaries, commercial vendor packages and workspace access are separate. Deployment-specific and internal routes can change. Connector registration does not guarantee live access.
 
 ## Start offline
 
@@ -10,12 +26,13 @@ From the repository root, use an isolated Python environment with pip and a Pyth
 
 ```sh
 python -m pip install ./python
+python connectors/inspect_source.py github_api
 python examples/offline_plan.py > sales-plan.json
 python tools/adb.py check sales-plan.json
 python examples/sqlite_export.py
 ```
 
-The first example chooses up to three rows from `sales` and requests the `region` and `revenue` columns. The check prints the plan name and a fingerprint. The SQLite example prints `(2, 10109220.0)` for two synthetic sales records. Both run without an ADB installation or account.
+The connector command prints a local description. The plan example chooses up to three rows from `sales` and requests the `region` and `revenue` columns. The check prints the plan name and a fingerprint. The SQLite example prints `(2, 10109220.0)` for two synthetic sales records. Both run without an ADB installation or account.
 
 ## Query a workspace
 
@@ -46,6 +63,6 @@ Run `python examples/workspace.py` to read every page. The sample has eight AMER
 | Run SQL, ML and vector operations locally | [Seven embedded examples](examples/embedded/README.md) |
 | Check the public preview | [Tests and compatibility](docs/compatibility.md) |
 
-The historical import names `ava_client`, `ava` and `avapy` remain in use. The remote client ships here. The local runtime and native drivers are distributed separately.
+The historical import names `ava_client`, `ava` and `avapy` remain in use. Use the embedded wrapper with your installed runtime or the remote client with Observatory.
 
 [Support](SUPPORT.md) · [Security](SECURITY.md) · [License](LICENSE) · [Takyon Technologies](https://www.takyontech.com)

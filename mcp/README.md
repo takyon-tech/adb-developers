@@ -17,3 +17,17 @@
 | `ava_context_tools` | Inspect the expansion tools |
 
 Treat the tool list as a schema catalog. Ask the connected server which operations are actually enabled. Handle refusals before using returned data.
+
+## Check a connected server
+
+Use [discover.py](discover.py) with an initialized Python MCP client session. From the mcp directory, import `discover` and `describe` inside your client application. These helpers compare all advertised pages with the 11 registered names and make one explicit table-description call. Transport, server selection and authentication stay in the host application.
+
+```python
+from discover import discover, describe
+
+async def inspect_sales(session):
+    report = await discover(session)
+    if "ava_describe" in report["available"]:
+        return await describe(session, "sales")
+    return report
+```

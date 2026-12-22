@@ -1,0 +1,1328 @@
+{
+  "login": {
+    "method": "POST",
+    "path": "/api/auth/login",
+    "scope": "preview",
+    "group": "auth"
+  },
+  "logout": {
+    "method": "POST",
+    "path": "/api/auth/logout",
+    "scope": "preview",
+    "group": "auth"
+  },
+  "get_api_auth_me": {
+    "method": "GET",
+    "path": "/api/auth/me",
+    "scope": "workspace-internal",
+    "group": "auth"
+  },
+  "post_api_auth_password": {
+    "method": "POST",
+    "path": "/api/auth/password",
+    "scope": "workspace-internal",
+    "group": "auth"
+  },
+  "post_api_auth_refresh": {
+    "method": "POST",
+    "path": "/api/auth/refresh",
+    "scope": "workspace-internal",
+    "group": "auth"
+  },
+  "get_health": {
+    "method": "GET",
+    "path": "/health",
+    "scope": "workspace-internal",
+    "group": "health"
+  },
+  "get_ready": {
+    "method": "GET",
+    "path": "/ready",
+    "scope": "workspace-internal",
+    "group": "health"
+  },
+  "get_ready_licensed": {
+    "method": "GET",
+    "path": "/ready/licensed",
+    "scope": "operational",
+    "group": "health"
+  },
+  "get_v1_admin_audit": {
+    "method": "GET",
+    "path": "/v1/admin/audit",
+    "scope": "workspace-internal",
+    "group": "admin"
+  },
+  "get_v1_admin_costs": {
+    "method": "GET",
+    "path": "/v1/admin/costs",
+    "scope": "workspace-internal",
+    "group": "admin"
+  },
+  "get_v1_admin_license": {
+    "method": "GET",
+    "path": "/v1/admin/license",
+    "scope": "operational",
+    "group": "admin"
+  },
+  "get_v1_admin_queries_qid": {
+    "method": "GET",
+    "path": "/v1/admin/queries/{qid}",
+    "scope": "workspace-internal",
+    "group": "admin"
+  },
+  "get_v1_admin_users": {
+    "method": "GET",
+    "path": "/v1/admin/users",
+    "scope": "workspace-internal",
+    "group": "admin"
+  },
+  "post_v1_admin_users": {
+    "method": "POST",
+    "path": "/v1/admin/users",
+    "scope": "workspace-internal",
+    "group": "admin"
+  },
+  "patch_v1_admin_users_username": {
+    "method": "PATCH",
+    "path": "/v1/admin/users/{username}",
+    "scope": "workspace-internal",
+    "group": "admin"
+  },
+  "post_v1_ai_budget": {
+    "method": "POST",
+    "path": "/v1/ai/budget",
+    "scope": "workspace-internal",
+    "group": "ai"
+  },
+  "post_v1_ai_chunk": {
+    "method": "POST",
+    "path": "/v1/ai/chunk",
+    "scope": "workspace-internal",
+    "group": "ai"
+  },
+  "get_v1_ai_corpus": {
+    "method": "GET",
+    "path": "/v1/ai/corpus",
+    "scope": "workspace-internal",
+    "group": "ai"
+  },
+  "post_v1_ai_embed": {
+    "method": "POST",
+    "path": "/v1/ai/embed",
+    "scope": "workspace-internal",
+    "group": "ai"
+  },
+  "post_v1_ai_enrich": {
+    "method": "POST",
+    "path": "/v1/ai/enrich",
+    "scope": "workspace-internal",
+    "group": "ai"
+  },
+  "post_v1_ai_hybrid": {
+    "method": "POST",
+    "path": "/v1/ai/hybrid",
+    "scope": "workspace-internal",
+    "group": "ai"
+  },
+  "post_v1_ai_keep_hits": {
+    "method": "POST",
+    "path": "/v1/ai/keep_hits",
+    "scope": "workspace-internal",
+    "group": "ai"
+  },
+  "get_v1_ai_prompts": {
+    "method": "GET",
+    "path": "/v1/ai/prompts",
+    "scope": "workspace-internal",
+    "group": "ai"
+  },
+  "post_v1_ai_prompts": {
+    "method": "POST",
+    "path": "/v1/ai/prompts",
+    "scope": "workspace-internal",
+    "group": "ai"
+  },
+  "delete_v1_ai_prompts_pid": {
+    "method": "DELETE",
+    "path": "/v1/ai/prompts/{pid}",
+    "scope": "workspace-internal",
+    "group": "ai"
+  },
+  "patch_v1_ai_prompts_pid": {
+    "method": "PATCH",
+    "path": "/v1/ai/prompts/{pid}",
+    "scope": "workspace-internal",
+    "group": "ai"
+  },
+  "post_v1_ai_retrieve": {
+    "method": "POST",
+    "path": "/v1/ai/retrieve",
+    "scope": "workspace-internal",
+    "group": "ai"
+  },
+  "get_v1_ai_runs": {
+    "method": "GET",
+    "path": "/v1/ai/runs",
+    "scope": "workspace-internal",
+    "group": "ai"
+  },
+  "get_v1_ai_runs_run_id": {
+    "method": "GET",
+    "path": "/v1/ai/runs/{run_id}",
+    "scope": "workspace-internal",
+    "group": "ai"
+  },
+  "get_v1_ai_session": {
+    "method": "GET",
+    "path": "/v1/ai/session",
+    "scope": "workspace-internal",
+    "group": "ai"
+  },
+  "put_v1_ai_session": {
+    "method": "PUT",
+    "path": "/v1/ai/session",
+    "scope": "workspace-internal",
+    "group": "ai"
+  },
+  "get_v1_ai_traces": {
+    "method": "GET",
+    "path": "/v1/ai/traces",
+    "scope": "workspace-internal",
+    "group": "ai"
+  },
+  "get_v1_analyses": {
+    "method": "GET",
+    "path": "/v1/analyses",
+    "scope": "workspace-internal",
+    "group": "analyses"
+  },
+  "post_v1_analyses": {
+    "method": "POST",
+    "path": "/v1/analyses",
+    "scope": "workspace-internal",
+    "group": "analyses"
+  },
+  "delete_v1_analyses_aid": {
+    "method": "DELETE",
+    "path": "/v1/analyses/{aid}",
+    "scope": "workspace-internal",
+    "group": "analyses"
+  },
+  "get_v1_analyses_aid": {
+    "method": "GET",
+    "path": "/v1/analyses/{aid}",
+    "scope": "workspace-internal",
+    "group": "analyses"
+  },
+  "patch_v1_analyses_aid": {
+    "method": "PATCH",
+    "path": "/v1/analyses/{aid}",
+    "scope": "workspace-internal",
+    "group": "analyses"
+  },
+  "delete_v1_analyses_aid_share": {
+    "method": "DELETE",
+    "path": "/v1/analyses/{aid}/share",
+    "scope": "workspace-internal",
+    "group": "analyses"
+  },
+  "get_v1_analyses_aid_share": {
+    "method": "GET",
+    "path": "/v1/analyses/{aid}/share",
+    "scope": "workspace-internal",
+    "group": "analyses"
+  },
+  "post_v1_analyses_aid_share": {
+    "method": "POST",
+    "path": "/v1/analyses/{aid}/share",
+    "scope": "workspace-internal",
+    "group": "analyses"
+  },
+  "post_v1_ask": {
+    "method": "POST",
+    "path": "/v1/ask",
+    "scope": "workspace-internal",
+    "group": "ask"
+  },
+  "get_v1_billing": {
+    "method": "GET",
+    "path": "/v1/billing",
+    "scope": "workspace-internal",
+    "group": "billing"
+  },
+  "post_v1_catalog_hydrate": {
+    "method": "POST",
+    "path": "/v1/catalog/hydrate",
+    "scope": "deployment",
+    "group": "catalog"
+  },
+  "get_v1_catalog_lake": {
+    "method": "GET",
+    "path": "/v1/catalog/lake",
+    "scope": "deployment",
+    "group": "catalog"
+  },
+  "post_v1_catalog_load": {
+    "method": "POST",
+    "path": "/v1/catalog/load",
+    "scope": "deployment",
+    "group": "catalog"
+  },
+  "get_v1_catalog_pins": {
+    "method": "GET",
+    "path": "/v1/catalog/pins",
+    "scope": "deployment",
+    "group": "catalog"
+  },
+  "get_v1_catalog_preload": {
+    "method": "GET",
+    "path": "/v1/catalog/preload",
+    "scope": "deployment",
+    "group": "catalog"
+  },
+  "put_v1_catalog_preload": {
+    "method": "PUT",
+    "path": "/v1/catalog/preload",
+    "scope": "deployment",
+    "group": "catalog"
+  },
+  "get_v1_catalog_stats": {
+    "method": "GET",
+    "path": "/v1/catalog/stats",
+    "scope": "deployment",
+    "group": "catalog"
+  },
+  "post_v1_catalog_system_attach": {
+    "method": "POST",
+    "path": "/v1/catalog/system/attach",
+    "scope": "deployment",
+    "group": "catalog"
+  },
+  "tables": {
+    "method": "GET",
+    "path": "/v1/catalog/tables",
+    "scope": "preview",
+    "group": "catalog"
+  },
+  "delete_v1_catalog_tables_name": {
+    "method": "DELETE",
+    "path": "/v1/catalog/tables/{name}",
+    "scope": "deployment",
+    "group": "catalog"
+  },
+  "describe": {
+    "method": "GET",
+    "path": "/v1/catalog/tables/{name}",
+    "scope": "preview",
+    "group": "catalog"
+  },
+  "delete_v1_catalog_tables_name_pin": {
+    "method": "DELETE",
+    "path": "/v1/catalog/tables/{name}/pin",
+    "scope": "deployment",
+    "group": "catalog"
+  },
+  "post_v1_catalog_tables_name_pin": {
+    "method": "POST",
+    "path": "/v1/catalog/tables/{name}/pin",
+    "scope": "deployment",
+    "group": "catalog"
+  },
+  "get_v1_catalog_tables_name_preview": {
+    "method": "GET",
+    "path": "/v1/catalog/tables/{name}/preview",
+    "scope": "deployment",
+    "group": "catalog"
+  },
+  "post_v1_catalog_tables_name_save": {
+    "method": "POST",
+    "path": "/v1/catalog/tables/{name}/save",
+    "scope": "deployment",
+    "group": "catalog"
+  },
+  "get_v1_cells": {
+    "method": "GET",
+    "path": "/v1/cells",
+    "scope": "workspace-internal",
+    "group": "cells"
+  },
+  "post_v1_chat_cancel": {
+    "method": "POST",
+    "path": "/v1/chat/cancel",
+    "scope": "workspace-internal",
+    "group": "chat"
+  },
+  "get_v1_chat_commands": {
+    "method": "GET",
+    "path": "/v1/chat/commands",
+    "scope": "workspace-internal",
+    "group": "chat"
+  },
+  "post_v1_chat_completions": {
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "scope": "workspace-internal",
+    "group": "chat"
+  },
+  "post_v1_chat_confirm": {
+    "method": "POST",
+    "path": "/v1/chat/confirm",
+    "scope": "workspace-internal",
+    "group": "chat"
+  },
+  "get_v1_chat_pending": {
+    "method": "GET",
+    "path": "/v1/chat/pending",
+    "scope": "workspace-internal",
+    "group": "chat"
+  },
+  "post_v1_chat_retrieve": {
+    "method": "POST",
+    "path": "/v1/chat/retrieve",
+    "scope": "workspace-internal",
+    "group": "chat"
+  },
+  "get_v1_chat_status": {
+    "method": "GET",
+    "path": "/v1/chat/status",
+    "scope": "workspace-internal",
+    "group": "chat"
+  },
+  "get_v1_chat_threads": {
+    "method": "GET",
+    "path": "/v1/chat/threads",
+    "scope": "workspace-internal",
+    "group": "chat"
+  },
+  "post_v1_chat_threads": {
+    "method": "POST",
+    "path": "/v1/chat/threads",
+    "scope": "workspace-internal",
+    "group": "chat"
+  },
+  "delete_v1_chat_threads_thread_id": {
+    "method": "DELETE",
+    "path": "/v1/chat/threads/{thread_id}",
+    "scope": "workspace-internal",
+    "group": "chat"
+  },
+  "get_v1_chat_threads_thread_id": {
+    "method": "GET",
+    "path": "/v1/chat/threads/{thread_id}",
+    "scope": "workspace-internal",
+    "group": "chat"
+  },
+  "patch_v1_chat_threads_thread_id": {
+    "method": "PATCH",
+    "path": "/v1/chat/threads/{thread_id}",
+    "scope": "workspace-internal",
+    "group": "chat"
+  },
+  "delete_v1_chat_threads_thread_id_messages": {
+    "method": "DELETE",
+    "path": "/v1/chat/threads/{thread_id}/messages",
+    "scope": "workspace-internal",
+    "group": "chat"
+  },
+  "post_v1_chat_threads_thread_id_messages": {
+    "method": "POST",
+    "path": "/v1/chat/threads/{thread_id}/messages",
+    "scope": "workspace-internal",
+    "group": "chat"
+  },
+  "get_v1_compute_pools": {
+    "method": "GET",
+    "path": "/v1/compute-pools",
+    "scope": "workspace-internal",
+    "group": "compute-pools"
+  },
+  "get_v1_connections": {
+    "method": "GET",
+    "path": "/v1/connections",
+    "scope": "workspace-internal",
+    "group": "connections"
+  },
+  "post_v1_connections": {
+    "method": "POST",
+    "path": "/v1/connections",
+    "scope": "workspace-internal",
+    "group": "connections"
+  },
+  "get_v1_connections_kinds": {
+    "method": "GET",
+    "path": "/v1/connections/kinds",
+    "scope": "workspace-internal",
+    "group": "connections"
+  },
+  "get_v1_connections_oauth_kind_callback": {
+    "method": "GET",
+    "path": "/v1/connections/oauth/{kind}/callback",
+    "scope": "workspace-internal",
+    "group": "connections"
+  },
+  "post_v1_connections_oauth_kind_start": {
+    "method": "POST",
+    "path": "/v1/connections/oauth/{kind}/start",
+    "scope": "workspace-internal",
+    "group": "connections"
+  },
+  "post_v1_connections_probe": {
+    "method": "POST",
+    "path": "/v1/connections/probe",
+    "scope": "workspace-internal",
+    "group": "connections"
+  },
+  "get_v1_connections_runners": {
+    "method": "GET",
+    "path": "/v1/connections/runners",
+    "scope": "workspace-internal",
+    "group": "connections"
+  },
+  "get_v1_connections_runners_connector_id": {
+    "method": "GET",
+    "path": "/v1/connections/runners/{connector_id}",
+    "scope": "workspace-internal",
+    "group": "connections"
+  },
+  "post_v1_connections_runners_connector_id_start": {
+    "method": "POST",
+    "path": "/v1/connections/runners/{connector_id}/start",
+    "scope": "workspace-internal",
+    "group": "connections"
+  },
+  "delete_v1_connections_cid": {
+    "method": "DELETE",
+    "path": "/v1/connections/{cid}",
+    "scope": "workspace-internal",
+    "group": "connections"
+  },
+  "get_v1_connections_cid_columns": {
+    "method": "GET",
+    "path": "/v1/connections/{cid}/columns",
+    "scope": "workspace-internal",
+    "group": "connections"
+  },
+  "post_v1_connections_cid_import": {
+    "method": "POST",
+    "path": "/v1/connections/{cid}/import",
+    "scope": "workspace-internal",
+    "group": "connections"
+  },
+  "get_v1_connections_cid_objects": {
+    "method": "GET",
+    "path": "/v1/connections/{cid}/objects",
+    "scope": "workspace-internal",
+    "group": "connections"
+  },
+  "get_v1_connections_cid_preview": {
+    "method": "GET",
+    "path": "/v1/connections/{cid}/preview",
+    "scope": "workspace-internal",
+    "group": "connections"
+  },
+  "post_v1_connections_cid_test": {
+    "method": "POST",
+    "path": "/v1/connections/{cid}/test",
+    "scope": "workspace-internal",
+    "group": "connections"
+  },
+  "explainContext": {
+    "method": "POST",
+    "path": "/v1/context/explain",
+    "scope": "preview",
+    "group": "context"
+  },
+  "manifest": {
+    "method": "GET",
+    "path": "/v1/context/manifests/{manifest_id}",
+    "scope": "preview",
+    "group": "context"
+  },
+  "get_v1_context_manifests_manifest_id_evidence": {
+    "method": "GET",
+    "path": "/v1/context/manifests/{manifest_id}/evidence",
+    "scope": "deployment",
+    "group": "context"
+  },
+  "get_v1_context_manifests_manifest_id_explain": {
+    "method": "GET",
+    "path": "/v1/context/manifests/{manifest_id}/explain",
+    "scope": "deployment",
+    "group": "context"
+  },
+  "post_v1_context_manifests_manifest_id_outcome": {
+    "method": "POST",
+    "path": "/v1/context/manifests/{manifest_id}/outcome",
+    "scope": "deployment",
+    "group": "context"
+  },
+  "get_v1_context_manifests_manifest_id_outcomes": {
+    "method": "GET",
+    "path": "/v1/context/manifests/{manifest_id}/outcomes",
+    "scope": "deployment",
+    "group": "context"
+  },
+  "get_v1_context_manifests_manifest_id_plan": {
+    "method": "GET",
+    "path": "/v1/context/manifests/{manifest_id}/plan",
+    "scope": "deployment",
+    "group": "context"
+  },
+  "get_v1_context_manifests_manifest_id_runs": {
+    "method": "GET",
+    "path": "/v1/context/manifests/{manifest_id}/runs",
+    "scope": "deployment",
+    "group": "context"
+  },
+  "get_v1_context_manifests_manifest_id_sources": {
+    "method": "GET",
+    "path": "/v1/context/manifests/{manifest_id}/sources",
+    "scope": "deployment",
+    "group": "context"
+  },
+  "get_v1_context_manifests_manifest_id_trace": {
+    "method": "GET",
+    "path": "/v1/context/manifests/{manifest_id}/trace",
+    "scope": "deployment",
+    "group": "context"
+  },
+  "get_v1_context_manifests_manifest_id_why": {
+    "method": "GET",
+    "path": "/v1/context/manifests/{manifest_id}/why",
+    "scope": "deployment",
+    "group": "context"
+  },
+  "get_v1_context_plans": {
+    "method": "GET",
+    "path": "/v1/context/plans",
+    "scope": "deployment",
+    "group": "context"
+  },
+  "post_v1_context_plans": {
+    "method": "POST",
+    "path": "/v1/context/plans",
+    "scope": "deployment",
+    "group": "context"
+  },
+  "post_v1_context_plans_explain": {
+    "method": "POST",
+    "path": "/v1/context/plans/explain",
+    "scope": "deployment",
+    "group": "context"
+  },
+  "post_v1_context_plans_validate": {
+    "method": "POST",
+    "path": "/v1/context/plans/validate",
+    "scope": "deployment",
+    "group": "context"
+  },
+  "delete_v1_context_plans_name": {
+    "method": "DELETE",
+    "path": "/v1/context/plans/{name}",
+    "scope": "deployment",
+    "group": "context"
+  },
+  "get_v1_context_plans_name": {
+    "method": "GET",
+    "path": "/v1/context/plans/{name}",
+    "scope": "deployment",
+    "group": "context"
+  },
+  "post_v1_context_replay": {
+    "method": "POST",
+    "path": "/v1/context/replay",
+    "scope": "deployment",
+    "group": "context"
+  },
+  "runContext": {
+    "method": "POST",
+    "path": "/v1/context/run",
+    "scope": "preview",
+    "group": "context"
+  },
+  "get_v1_context_runs": {
+    "method": "GET",
+    "path": "/v1/context/runs",
+    "scope": "deployment",
+    "group": "context"
+  },
+  "get_v1_context_subscriptions": {
+    "method": "GET",
+    "path": "/v1/context/subscriptions",
+    "scope": "deployment",
+    "group": "context"
+  },
+  "post_v1_context_subscriptions": {
+    "method": "POST",
+    "path": "/v1/context/subscriptions",
+    "scope": "deployment",
+    "group": "context"
+  },
+  "delete_v1_context_subscriptions_subscription_id": {
+    "method": "DELETE",
+    "path": "/v1/context/subscriptions/{subscription_id}",
+    "scope": "deployment",
+    "group": "context"
+  },
+  "get_v1_context_subscriptions_subscription_id_events": {
+    "method": "GET",
+    "path": "/v1/context/subscriptions/{subscription_id}/events",
+    "scope": "deployment",
+    "group": "context"
+  },
+  "get_v1_context_subscriptions_subscription_id_notices": {
+    "method": "GET",
+    "path": "/v1/context/subscriptions/{subscription_id}/notices",
+    "scope": "deployment",
+    "group": "context"
+  },
+  "validateContext": {
+    "method": "POST",
+    "path": "/v1/context/validate",
+    "scope": "preview",
+    "group": "context"
+  },
+  "get_v1_context_views": {
+    "method": "GET",
+    "path": "/v1/context/views",
+    "scope": "deployment",
+    "group": "context"
+  },
+  "post_v1_context_views": {
+    "method": "POST",
+    "path": "/v1/context/views",
+    "scope": "deployment",
+    "group": "context"
+  },
+  "delete_v1_context_views_name": {
+    "method": "DELETE",
+    "path": "/v1/context/views/{name}",
+    "scope": "deployment",
+    "group": "context"
+  },
+  "get_v1_context_views_name": {
+    "method": "GET",
+    "path": "/v1/context/views/{name}",
+    "scope": "deployment",
+    "group": "context"
+  },
+  "get_v1_context_views_name_admission": {
+    "method": "GET",
+    "path": "/v1/context/views/{name}/admission",
+    "scope": "deployment",
+    "group": "context"
+  },
+  "get_v1_context_views_name_changes": {
+    "method": "GET",
+    "path": "/v1/context/views/{name}/changes",
+    "scope": "deployment",
+    "group": "context"
+  },
+  "get_v1_context_views_name_late": {
+    "method": "GET",
+    "path": "/v1/context/views/{name}/late",
+    "scope": "deployment",
+    "group": "context"
+  },
+  "get_v1_context_views_name_partitions": {
+    "method": "GET",
+    "path": "/v1/context/views/{name}/partitions",
+    "scope": "deployment",
+    "group": "context"
+  },
+  "post_v1_context_views_name_refresh": {
+    "method": "POST",
+    "path": "/v1/context/views/{name}/refresh",
+    "scope": "deployment",
+    "group": "context"
+  },
+  "get_v1_context_views_name_why": {
+    "method": "GET",
+    "path": "/v1/context/views/{name}/why",
+    "scope": "deployment",
+    "group": "context"
+  },
+  "get_v1_deployment": {
+    "method": "GET",
+    "path": "/v1/deployment",
+    "scope": "workspace-internal",
+    "group": "deployment"
+  },
+  "get_v1_evaluations": {
+    "method": "GET",
+    "path": "/v1/evaluations",
+    "scope": "deployment",
+    "group": "evaluations"
+  },
+  "post_v1_evaluations": {
+    "method": "POST",
+    "path": "/v1/evaluations",
+    "scope": "deployment",
+    "group": "evaluations"
+  },
+  "get_v1_evaluations_compare": {
+    "method": "GET",
+    "path": "/v1/evaluations/compare",
+    "scope": "deployment",
+    "group": "evaluations"
+  },
+  "get_v1_evaluations_run_id": {
+    "method": "GET",
+    "path": "/v1/evaluations/{run_id}",
+    "scope": "deployment",
+    "group": "evaluations"
+  },
+  "delete_v1_git_credential": {
+    "method": "DELETE",
+    "path": "/v1/git/credential",
+    "scope": "workspace-internal",
+    "group": "git"
+  },
+  "get_v1_git_credential": {
+    "method": "GET",
+    "path": "/v1/git/credential",
+    "scope": "workspace-internal",
+    "group": "git"
+  },
+  "put_v1_git_credential": {
+    "method": "PUT",
+    "path": "/v1/git/credential",
+    "scope": "workspace-internal",
+    "group": "git"
+  },
+  "get_v1_git_repos": {
+    "method": "GET",
+    "path": "/v1/git/repos",
+    "scope": "workspace-internal",
+    "group": "git"
+  },
+  "post_v1_git_repos": {
+    "method": "POST",
+    "path": "/v1/git/repos",
+    "scope": "workspace-internal",
+    "group": "git"
+  },
+  "delete_v1_git_repos_slug": {
+    "method": "DELETE",
+    "path": "/v1/git/repos/{slug}",
+    "scope": "workspace-internal",
+    "group": "git"
+  },
+  "get_v1_git_repos_slug": {
+    "method": "GET",
+    "path": "/v1/git/repos/{slug}",
+    "scope": "workspace-internal",
+    "group": "git"
+  },
+  "get_v1_git_repos_slug_branches": {
+    "method": "GET",
+    "path": "/v1/git/repos/{slug}/branches",
+    "scope": "workspace-internal",
+    "group": "git"
+  },
+  "post_v1_git_repos_slug_checkout": {
+    "method": "POST",
+    "path": "/v1/git/repos/{slug}/checkout",
+    "scope": "workspace-internal",
+    "group": "git"
+  },
+  "post_v1_git_repos_slug_commit": {
+    "method": "POST",
+    "path": "/v1/git/repos/{slug}/commit",
+    "scope": "workspace-internal",
+    "group": "git"
+  },
+  "get_v1_git_repos_slug_log": {
+    "method": "GET",
+    "path": "/v1/git/repos/{slug}/log",
+    "scope": "workspace-internal",
+    "group": "git"
+  },
+  "post_v1_git_repos_slug_pull": {
+    "method": "POST",
+    "path": "/v1/git/repos/{slug}/pull",
+    "scope": "workspace-internal",
+    "group": "git"
+  },
+  "post_v1_git_repos_slug_push": {
+    "method": "POST",
+    "path": "/v1/git/repos/{slug}/push",
+    "scope": "workspace-internal",
+    "group": "git"
+  },
+  "get_v1_jobs": {
+    "method": "GET",
+    "path": "/v1/jobs",
+    "scope": "deployment",
+    "group": "jobs"
+  },
+  "post_v1_jobs": {
+    "method": "POST",
+    "path": "/v1/jobs",
+    "scope": "deployment",
+    "group": "jobs"
+  },
+  "post_v1_jobs_jid_run": {
+    "method": "POST",
+    "path": "/v1/jobs/{jid}/run",
+    "scope": "deployment",
+    "group": "jobs"
+  },
+  "get_v1_lake": {
+    "method": "GET",
+    "path": "/v1/lake",
+    "scope": "workspace-internal",
+    "group": "lake"
+  },
+  "post_v1_lake_hydrate": {
+    "method": "POST",
+    "path": "/v1/lake/hydrate",
+    "scope": "workspace-internal",
+    "group": "lake"
+  },
+  "get_v1_marketplace": {
+    "method": "GET",
+    "path": "/v1/marketplace",
+    "scope": "workspace-internal",
+    "group": "marketplace"
+  },
+  "post_v1_marketplace_listings_listing_id_connect": {
+    "method": "POST",
+    "path": "/v1/marketplace/listings/{listing_id}/connect",
+    "scope": "workspace-internal",
+    "group": "marketplace"
+  },
+  "post_v1_marketplace_listings_listing_id_request": {
+    "method": "POST",
+    "path": "/v1/marketplace/listings/{listing_id}/request",
+    "scope": "workspace-internal",
+    "group": "marketplace"
+  },
+  "get_v1_platform": {
+    "method": "GET",
+    "path": "/v1/platform",
+    "scope": "workspace-internal",
+    "group": "platform"
+  },
+  "post_v1_policy_simulate": {
+    "method": "POST",
+    "path": "/v1/policy/simulate",
+    "scope": "workspace-internal",
+    "group": "policy"
+  },
+  "delete_v1_runs": {
+    "method": "DELETE",
+    "path": "/v1/runs",
+    "scope": "workspace-internal",
+    "group": "runs"
+  },
+  "get_v1_runs": {
+    "method": "GET",
+    "path": "/v1/runs",
+    "scope": "workspace-internal",
+    "group": "runs"
+  },
+  "get_v1_sessions": {
+    "method": "GET",
+    "path": "/v1/sessions",
+    "scope": "deployment",
+    "group": "sessions"
+  },
+  "bindSession": {
+    "method": "POST",
+    "path": "/v1/sessions",
+    "scope": "preview",
+    "group": "sessions"
+  },
+  "delete_v1_sessions_session_id": {
+    "method": "DELETE",
+    "path": "/v1/sessions/{session_id}",
+    "scope": "deployment",
+    "group": "sessions"
+  },
+  "get_v1_sessions_session_id": {
+    "method": "GET",
+    "path": "/v1/sessions/{session_id}",
+    "scope": "deployment",
+    "group": "sessions"
+  },
+  "post_v1_sessions_session_id_explain": {
+    "method": "POST",
+    "path": "/v1/sessions/{session_id}/explain",
+    "scope": "deployment",
+    "group": "sessions"
+  },
+  "execute": {
+    "method": "POST",
+    "path": "/v1/sessions/{session_id}/queries",
+    "scope": "preview",
+    "group": "sessions"
+  },
+  "page": {
+    "method": "GET",
+    "path": "/v1/sessions/{session_id}/queries/{query_id}",
+    "scope": "preview",
+    "group": "sessions"
+  },
+  "cancel": {
+    "method": "POST",
+    "path": "/v1/sessions/{session_id}/queries/{query_id}/cancel",
+    "scope": "preview",
+    "group": "sessions"
+  },
+  "get_v1_sessions_session_id_queries_query_id_status": {
+    "method": "GET",
+    "path": "/v1/sessions/{session_id}/queries/{query_id}/status",
+    "scope": "deployment",
+    "group": "sessions"
+  },
+  "get_v1_settings": {
+    "method": "GET",
+    "path": "/v1/settings",
+    "scope": "workspace-internal",
+    "group": "settings"
+  },
+  "patch_v1_settings": {
+    "method": "PATCH",
+    "path": "/v1/settings",
+    "scope": "workspace-internal",
+    "group": "settings"
+  },
+  "post_v1_settings": {
+    "method": "POST",
+    "path": "/v1/settings",
+    "scope": "workspace-internal",
+    "group": "settings"
+  },
+  "get_v1_shares": {
+    "method": "GET",
+    "path": "/v1/shares",
+    "scope": "workspace-internal",
+    "group": "shares"
+  },
+  "post_v1_shares_listings": {
+    "method": "POST",
+    "path": "/v1/shares/listings",
+    "scope": "workspace-internal",
+    "group": "shares"
+  },
+  "post_v1_shares_listings_listing_id_request": {
+    "method": "POST",
+    "path": "/v1/shares/listings/{listing_id}/request",
+    "scope": "workspace-internal",
+    "group": "shares"
+  },
+  "post_v1_shares_opensharing_pull": {
+    "method": "POST",
+    "path": "/v1/shares/opensharing/pull",
+    "scope": "workspace-internal",
+    "group": "shares"
+  },
+  "post_v1_shares_opensharing_test": {
+    "method": "POST",
+    "path": "/v1/shares/opensharing/test",
+    "scope": "workspace-internal",
+    "group": "shares"
+  },
+  "post_v1_shares_packs": {
+    "method": "POST",
+    "path": "/v1/shares/packs",
+    "scope": "workspace-internal",
+    "group": "shares"
+  },
+  "delete_v1_shares_packs_pack_id": {
+    "method": "DELETE",
+    "path": "/v1/shares/packs/{pack_id}",
+    "scope": "workspace-internal",
+    "group": "shares"
+  },
+  "delete_v1_shares_packs_pack_id_grants": {
+    "method": "DELETE",
+    "path": "/v1/shares/packs/{pack_id}/grants",
+    "scope": "workspace-internal",
+    "group": "shares"
+  },
+  "post_v1_shares_packs_pack_id_grants": {
+    "method": "POST",
+    "path": "/v1/shares/packs/{pack_id}/grants",
+    "scope": "workspace-internal",
+    "group": "shares"
+  },
+  "post_v1_shares_packs_pack_id_import": {
+    "method": "POST",
+    "path": "/v1/shares/packs/{pack_id}/import",
+    "scope": "workspace-internal",
+    "group": "shares"
+  },
+  "post_v1_shares_requests_request_id_approve": {
+    "method": "POST",
+    "path": "/v1/shares/requests/{request_id}/approve",
+    "scope": "workspace-internal",
+    "group": "shares"
+  },
+  "post_v1_shares_requests_request_id_reject": {
+    "method": "POST",
+    "path": "/v1/shares/requests/{request_id}/reject",
+    "scope": "workspace-internal",
+    "group": "shares"
+  },
+  "get_v1_snippets": {
+    "method": "GET",
+    "path": "/v1/snippets",
+    "scope": "workspace-internal",
+    "group": "snippets"
+  },
+  "post_v1_snippets": {
+    "method": "POST",
+    "path": "/v1/snippets",
+    "scope": "workspace-internal",
+    "group": "snippets"
+  },
+  "delete_v1_snippets_sid": {
+    "method": "DELETE",
+    "path": "/v1/snippets/{sid}",
+    "scope": "workspace-internal",
+    "group": "snippets"
+  },
+  "get_v1_snippets_sid": {
+    "method": "GET",
+    "path": "/v1/snippets/{sid}",
+    "scope": "workspace-internal",
+    "group": "snippets"
+  },
+  "patch_v1_snippets_sid": {
+    "method": "PATCH",
+    "path": "/v1/snippets/{sid}",
+    "scope": "workspace-internal",
+    "group": "snippets"
+  },
+  "get_v1_sso": {
+    "method": "GET",
+    "path": "/v1/sso",
+    "scope": "workspace-internal",
+    "group": "sso"
+  },
+  "get_v1_storage": {
+    "method": "GET",
+    "path": "/v1/storage",
+    "scope": "workspace-internal",
+    "group": "storage"
+  },
+  "delete_v1_storage_file": {
+    "method": "DELETE",
+    "path": "/v1/storage/file",
+    "scope": "workspace-internal",
+    "group": "storage"
+  },
+  "get_v1_storage_file": {
+    "method": "GET",
+    "path": "/v1/storage/file",
+    "scope": "workspace-internal",
+    "group": "storage"
+  },
+  "post_v1_storage_load": {
+    "method": "POST",
+    "path": "/v1/storage/load",
+    "scope": "workspace-internal",
+    "group": "storage"
+  },
+  "post_v1_storage_mkdir": {
+    "method": "POST",
+    "path": "/v1/storage/mkdir",
+    "scope": "workspace-internal",
+    "group": "storage"
+  },
+  "get_v1_storage_preview": {
+    "method": "GET",
+    "path": "/v1/storage/preview",
+    "scope": "workspace-internal",
+    "group": "storage"
+  },
+  "post_v1_storage_rename": {
+    "method": "POST",
+    "path": "/v1/storage/rename",
+    "scope": "workspace-internal",
+    "group": "storage"
+  },
+  "get_v1_storage_tree": {
+    "method": "GET",
+    "path": "/v1/storage/tree",
+    "scope": "workspace-internal",
+    "group": "storage"
+  },
+  "post_v1_storage_upload": {
+    "method": "POST",
+    "path": "/v1/storage/upload",
+    "scope": "workspace-internal",
+    "group": "storage"
+  },
+  "get_v1_usage": {
+    "method": "GET",
+    "path": "/v1/usage",
+    "scope": "workspace-internal",
+    "group": "usage"
+  },
+  "get_v1_usage_price_book": {
+    "method": "GET",
+    "path": "/v1/usage/price-book",
+    "scope": "workspace-internal",
+    "group": "usage"
+  },
+  "get_v1_usage_quotas": {
+    "method": "GET",
+    "path": "/v1/usage/quotas",
+    "scope": "workspace-internal",
+    "group": "usage"
+  },
+  "put_v1_usage_quotas": {
+    "method": "PUT",
+    "path": "/v1/usage/quotas",
+    "scope": "workspace-internal",
+    "group": "usage"
+  },
+  "get_v1_warehouses": {
+    "method": "GET",
+    "path": "/v1/warehouses",
+    "scope": "workspace-internal",
+    "group": "warehouses"
+  },
+  "post_v1_warehouses": {
+    "method": "POST",
+    "path": "/v1/warehouses",
+    "scope": "workspace-internal",
+    "group": "warehouses"
+  },
+  "get_v1_warehouses_sizes": {
+    "method": "GET",
+    "path": "/v1/warehouses/sizes",
+    "scope": "workspace-internal",
+    "group": "warehouses"
+  },
+  "delete_v1_warehouses_wid": {
+    "method": "DELETE",
+    "path": "/v1/warehouses/{wid}",
+    "scope": "workspace-internal",
+    "group": "warehouses"
+  },
+  "get_v1_warehouses_wid": {
+    "method": "GET",
+    "path": "/v1/warehouses/{wid}",
+    "scope": "workspace-internal",
+    "group": "warehouses"
+  },
+  "patch_v1_warehouses_wid": {
+    "method": "PATCH",
+    "path": "/v1/warehouses/{wid}",
+    "scope": "workspace-internal",
+    "group": "warehouses"
+  },
+  "delete_v1_warehouses_wid_acl": {
+    "method": "DELETE",
+    "path": "/v1/warehouses/{wid}/acl",
+    "scope": "workspace-internal",
+    "group": "warehouses"
+  },
+  "get_v1_warehouses_wid_acl": {
+    "method": "GET",
+    "path": "/v1/warehouses/{wid}/acl",
+    "scope": "workspace-internal",
+    "group": "warehouses"
+  },
+  "post_v1_warehouses_wid_acl": {
+    "method": "POST",
+    "path": "/v1/warehouses/{wid}/acl",
+    "scope": "workspace-internal",
+    "group": "warehouses"
+  },
+  "post_v1_warehouses_wid_pause": {
+    "method": "POST",
+    "path": "/v1/warehouses/{wid}/pause",
+    "scope": "workspace-internal",
+    "group": "warehouses"
+  },
+  "post_v1_warehouses_wid_resize": {
+    "method": "POST",
+    "path": "/v1/warehouses/{wid}/resize",
+    "scope": "workspace-internal",
+    "group": "warehouses"
+  },
+  "post_v1_warehouses_wid_start": {
+    "method": "POST",
+    "path": "/v1/warehouses/{wid}/start",
+    "scope": "workspace-internal",
+    "group": "warehouses"
+  },
+  "get_v1_warehouses_wid_status": {
+    "method": "GET",
+    "path": "/v1/warehouses/{wid}/status",
+    "scope": "workspace-internal",
+    "group": "warehouses"
+  },
+  "post_v1_warehouses_wid_stop": {
+    "method": "POST",
+    "path": "/v1/warehouses/{wid}/stop",
+    "scope": "workspace-internal",
+    "group": "warehouses"
+  },
+  "get_v1_worksheets": {
+    "method": "GET",
+    "path": "/v1/worksheets",
+    "scope": "workspace-internal",
+    "group": "worksheets"
+  },
+  "post_v1_worksheets": {
+    "method": "POST",
+    "path": "/v1/worksheets",
+    "scope": "workspace-internal",
+    "group": "worksheets"
+  },
+  "post_v1_worksheets_export_sql": {
+    "method": "POST",
+    "path": "/v1/worksheets/export-sql",
+    "scope": "workspace-internal",
+    "group": "worksheets"
+  },
+  "delete_v1_worksheets_sheet_id": {
+    "method": "DELETE",
+    "path": "/v1/worksheets/{sheet_id}",
+    "scope": "workspace-internal",
+    "group": "worksheets"
+  },
+  "get_v1_worksheets_sheet_id": {
+    "method": "GET",
+    "path": "/v1/worksheets/{sheet_id}",
+    "scope": "workspace-internal",
+    "group": "worksheets"
+  },
+  "patch_v1_worksheets_sheet_id": {
+    "method": "PATCH",
+    "path": "/v1/worksheets/{sheet_id}",
+    "scope": "workspace-internal",
+    "group": "worksheets"
+  },
+  "delete_v1_worksheets_sheet_id_share": {
+    "method": "DELETE",
+    "path": "/v1/worksheets/{sheet_id}/share",
+    "scope": "workspace-internal",
+    "group": "worksheets"
+  },
+  "get_v1_worksheets_sheet_id_share": {
+    "method": "GET",
+    "path": "/v1/worksheets/{sheet_id}/share",
+    "scope": "workspace-internal",
+    "group": "worksheets"
+  },
+  "post_v1_worksheets_sheet_id_share": {
+    "method": "POST",
+    "path": "/v1/worksheets/{sheet_id}/share",
+    "scope": "workspace-internal",
+    "group": "worksheets"
+  },
+  "post_v1_worksheets_sheet_id_to_files": {
+    "method": "POST",
+    "path": "/v1/worksheets/{sheet_id}/to-files",
+    "scope": "workspace-internal",
+    "group": "worksheets"
+  }
+}

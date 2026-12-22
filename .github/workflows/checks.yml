@@ -17,6 +17,11 @@ jobs:
           node-version: '22'
       - run: python -m pip install ./python jsonschema openapi-spec-validator
       - run: python -m openapi_spec_validator openapi/adb-v1.json
+      - run: python -m openapi_spec_validator openapi/workspace-v1.json
+      - run: python -m openapi_spec_validator openapi/ace-v1.json
+      - run: python connectors/inspect_source.py github_api
+      - run: cc -I native/include -fsyntax-only native/query.c && c++ -std=c++17 -I native/include -fsyntax-only native/query.cpp
+      - run: javac --release 17 -d build drivers/jdbc/src/main/java/com/avainformatics/ava/jdbc/*.java bindings/java/Query.java
       - run: python -m unittest discover -s test
       - run: python examples/offline_plan.py > plan.json && python tools/adb.py check plan.json
       - run: python examples/sqlite_export.py

@@ -160,6 +160,18 @@ class AvaClient:
         path = "/v1/catalog/tables/%s" % urllib.parse.quote(name, safe="")
         return self._json("GET", path)
 
+    def operation(self, operation_id: str, *, path=None, query=None, payload=None, allow_write=False):
+        """Call a cataloged JSON operation. Use the named methods for login and session lifecycle."""
+        from ava_client.operations import render
+        method, url = render(operation_id, path=path, query=query)
+        if method != "GET" and allow_write is not True:
+            raise ValueError("Review the operation and supply allow_write=True for non-GET requests")
+        if payload is not None and (method == "GET" or not isinstance(payload, dict)):
+            raise ValueError("Expected a JSON object for a non-GET operation")
+        if url.split("?", 1)[0].startswith("/api/auth/"):
+            raise ValueError("Manage authentication separately with login() and close()")
+        return self._json(method, url, payload)
+
     def _csrf(self) -> Optional[str]:
         for cookie in self._cj:
             if cookie.name == "csrf_access_token":

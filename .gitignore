@@ -8,3 +8,13 @@ build/
 sales-plan.json
 node_modules/
 *.adb
+*.o
+*.so
+*.dll
+*.class
+*.jar
+obj/
+bin/
+query-c
+query-cpp
+odbc-query

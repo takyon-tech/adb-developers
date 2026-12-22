@@ -16,3 +16,8 @@ For catalog access use a separate username and password session.
 The workspace supplies the session ID and enforces the caller's permissions.
 Context endpoints require a compatible workspace with context features enabled.
 See the developer repository for the complete contract and offline tutorial.
+
+Use from ava_client.operations import operations, render to discover routes offline.
+The wheel includes 221 entries. Use operations("context") to list the 36 ACE routes.
+AvaClient.operation accepts JSON requests for cataloged workspace routes.
+See docs/operations.md in the public developer repository for limitations.

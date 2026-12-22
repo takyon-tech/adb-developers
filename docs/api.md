@@ -1,6 +1,6 @@
 # Workspace API
 
-Use the [OpenAPI 3.1 document](../openapi/adb-v1.json) against the root of an ADB Observatory workspace. The preview covers twelve operations. Native REST service URLs use a separate protocol.
+Use the [OpenAPI 3.1 document](../openapi/adb-v1.json) against the root of an ADB Observatory workspace. The preview covers twelve operations. See [all 221 routes](workspace.md) and [the route client](operations.md) for extended coverage. Native REST service URLs use a separate protocol.
 
 | Operation | HTTP | Python |
 | --- | --- | --- |

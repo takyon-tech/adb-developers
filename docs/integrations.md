@@ -31,8 +31,8 @@ The [connector reference](connectors.md) groups Observatory source adapters. For
 | Interface | Direction | Preview boundary |
 | --- | --- | --- |
 | ODBC as a source | ADB reads a database through an installed source driver | Driver, DSN, network and read grants depend on deployment |
-| ODBC or JDBC as a client | A BI tool queries ADB | No drivers bundled. Do not rely on ODBC parameter binding in this preview. Verify metadata discovery and refresh with the intended client. |
+| ODBC or JDBC as a client | A BI tool queries ADB | Build the [JDBC driver](../drivers/README.md) from source. Do not rely on ODBC parameter binding in this preview. Verify metadata discovery and refresh with the intended client. |
 | Arrow, Parquet and ADBC | Columnar exchange and driver-based access | Require compatible build features and client dependencies. Test typed batches and release handling before use. |
-| Java, .NET, R, native C | Applications use their respective runtime bindings | Separate distributions. This preview includes no native libraries or vendor certifications. |
+| Java, .NET, R, native C | Applications use their respective runtime bindings | Use the [public language examples](../drivers/README.md). This preview includes no native libraries or vendor certifications. |
 
 For Power BI or Tableau evaluations, check driver discovery, column types, filters, cancellation and report refresh on the target OS. A successful SQL import from an external database tests a different direction.

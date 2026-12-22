@@ -1,0 +1,2652 @@
+[
+  {
+    "id": "postgres",
+    "family": "rdbms",
+    "label": "PostgreSQL",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "required": [
+        "host",
+        "dbuser"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "host": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "port": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "dbname": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "dbuser": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      }
+    },
+    "secret_fields": [
+      "password"
+    ],
+    "package": "psycopg2",
+    "objects": [],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "mysql",
+    "family": "rdbms",
+    "label": "MySQL",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "required": [
+        "host",
+        "dbuser"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "host": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "port": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "dbname": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "dbuser": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      }
+    },
+    "secret_fields": [
+      "password"
+    ],
+    "package": "pymysql",
+    "objects": [],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "sqlserver",
+    "family": "rdbms",
+    "label": "SQL Server",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "required": [
+        "host",
+        "dbuser"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "host": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "port": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "dbname": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "dbuser": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      }
+    },
+    "secret_fields": [
+      "password"
+    ],
+    "package": "pyodbc",
+    "objects": [],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "snowflake",
+    "family": "cloud_warehouse",
+    "label": "Snowflake",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "required": [
+        "account"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "account": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 128
+        },
+        "warehouse": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "database": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "schema": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "role": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "authenticator": {
+          "type": "string",
+          "enum": [
+            "password",
+            "key_pair"
+          ],
+          "default": "password"
+        }
+      }
+    },
+    "secret_fields": [
+      "password",
+      "private_key",
+      "private_key_passphrase"
+    ],
+    "package": "snowflake.connector",
+    "objects": [],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "bigquery",
+    "family": "cloud_warehouse",
+    "label": "BigQuery",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "required": [
+        "project_id"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "dataset": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 32,
+          "default": "US"
+        }
+      }
+    },
+    "secret_fields": [
+      "service_account_json"
+    ],
+    "package": "google.cloud.bigquery",
+    "objects": [],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "redshift",
+    "family": "cloud_warehouse",
+    "label": "Amazon Redshift",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "required": [
+        "host",
+        "dbuser"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "host": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "port": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "dbname": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "dbuser": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      }
+    },
+    "secret_fields": [
+      "password"
+    ],
+    "package": "psycopg2",
+    "objects": [],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "databricks",
+    "family": "cloud_warehouse",
+    "label": "Databricks SQL",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "required": [
+        "server_hostname",
+        "http_path"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "server_hostname": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "http_path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "catalog": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "schema": {
+          "type": "string",
+          "maxLength": 128
+        }
+      }
+    },
+    "secret_fields": [
+      "access_token"
+    ],
+    "package": "databricks.sql",
+    "objects": [],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "s3",
+    "family": "object_storage",
+    "label": "Amazon S3",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "stage",
+      "import"
+    ],
+    "config_schema": {
+      "type": "object",
+      "required": [
+        "bucket"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "bucket": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 63
+        },
+        "prefix": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "region": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "auth_mode": {
+          "type": "string",
+          "enum": [
+            "instance_role",
+            "access_key"
+          ],
+          "default": "access_key"
+        }
+      }
+    },
+    "secret_fields": [
+      "aws_access_key_id",
+      "aws_secret_access_key",
+      "aws_session_token"
+    ],
+    "package": "boto3",
+    "objects": [],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "gcs",
+    "family": "object_storage",
+    "label": "Google Cloud Storage",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "stage",
+      "import"
+    ],
+    "config_schema": {
+      "type": "object",
+      "required": [
+        "bucket"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "bucket": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 222
+        },
+        "prefix": {
+          "type": "string",
+          "maxLength": 512
+        }
+      }
+    },
+    "secret_fields": [
+      "service_account_json"
+    ],
+    "package": "google.cloud.storage",
+    "objects": [],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "azure_blob",
+    "family": "object_storage",
+    "label": "Azure Blob Storage",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "stage",
+      "import"
+    ],
+    "config_schema": {
+      "type": "object",
+      "required": [
+        "account_name",
+        "container"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "account_name": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 24
+        },
+        "container": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 63
+        },
+        "prefix": {
+          "type": "string",
+          "maxLength": 512
+        }
+      }
+    },
+    "secret_fields": [
+      "account_key",
+      "sas_token"
+    ],
+    "package": "azure.storage.blob",
+    "objects": [],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "sftp",
+    "family": "files",
+    "label": "SFTP",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "required": [
+        "host"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "host": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "port": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "username": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "root": {
+          "type": "string",
+          "maxLength": 512
+        }
+      }
+    },
+    "secret_fields": [
+      "password"
+    ],
+    "package": "paramiko",
+    "auth": "password",
+    "objects": [],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "https",
+    "family": "saas",
+    "label": "HTTPS / REST",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "required": [
+        "base_url"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "base_url": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        }
+      }
+    },
+    "secret_fields": [
+      "bearer_token"
+    ],
+    "package": null,
+    "auth": "api_token",
+    "objects": [],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "kafka",
+    "family": "streaming",
+    "label": "Kafka",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "required": [
+        "bootstrap_servers"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "bootstrap_servers": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "topic": {
+          "type": "string",
+          "maxLength": 255
+        }
+      }
+    },
+    "secret_fields": [
+      "sasl_password"
+    ],
+    "package": "kafka",
+    "auth": "sasl",
+    "objects": [],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "delta_sharing",
+    "family": "sharing",
+    "label": "OpenSharing / Delta Sharing",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "required": [
+        "endpoint"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "endpoint": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 512
+        },
+        "share": {
+          "type": "string",
+          "maxLength": 80
+        }
+      }
+    },
+    "secret_fields": [
+      "bearer_token"
+    ],
+    "package": null,
+    "objects": [],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "opensharing",
+    "family": "sharing",
+    "label": "OpenSharing (alias)",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "required": [
+        "endpoint"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "endpoint": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 512
+        },
+        "share": {
+          "type": "string",
+          "maxLength": 80
+        }
+      }
+    },
+    "secret_fields": [
+      "bearer_token"
+    ],
+    "package": null,
+    "objects": [],
+    "change_mode": "bounded_pull",
+    "alias_of": "delta_sharing"
+  },
+  {
+    "id": "aha",
+    "family": "saas",
+    "label": "Aha!",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "instance": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      }
+    },
+    "secret_fields": [
+      "api_token"
+    ],
+    "package": null,
+    "auth": "api_token",
+    "oauth_vendor": null,
+    "objects": [
+      {
+        "id": "ideas",
+        "label": "Ideas",
+        "default_ident": "aha_ideas"
+      },
+      {
+        "id": "products",
+        "label": "Products",
+        "default_ident": "aha_products"
+      },
+      {
+        "id": "tasks",
+        "label": "Tasks",
+        "default_ident": "aha_tasks"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "amplitude",
+    "family": "saas",
+    "label": "Amplitude",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "instance": {
+          "type": "string",
+          "maxLength": 255
+        }
+      }
+    },
+    "secret_fields": [
+      "api_token"
+    ],
+    "package": null,
+    "auth": "api_token",
+    "oauth_vendor": null,
+    "objects": [
+      {
+        "id": "events",
+        "label": "Event taxonomy",
+        "default_ident": "amplitude_events"
+      },
+      {
+        "id": "cohorts",
+        "label": "Cohorts",
+        "default_ident": "amplitude_cohorts"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "anaplan",
+    "family": "saas",
+    "label": "Anaplan",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "secret_fields": [
+      "api_token"
+    ],
+    "package": null,
+    "auth": "oauth2",
+    "oauth_vendor": "anaplan",
+    "objects": [
+      {
+        "id": "users",
+        "label": "Users",
+        "default_ident": "anaplan_users"
+      },
+      {
+        "id": "audit",
+        "label": "Audit",
+        "default_ident": "anaplan_audit"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "anthropic",
+    "family": "saas",
+    "label": "Anthropic",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "instance": {
+          "type": "string",
+          "maxLength": 255
+        }
+      }
+    },
+    "secret_fields": [
+      "api_token"
+    ],
+    "package": null,
+    "auth": "api_token",
+    "oauth_vendor": null,
+    "objects": [
+      {
+        "id": "users",
+        "label": "Users",
+        "default_ident": "anthropic_users"
+      },
+      {
+        "id": "usage",
+        "label": "Usage",
+        "default_ident": "anthropic_usage"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "cursor_audit",
+    "family": "saas",
+    "label": "Cursor audit logs",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "instance": {
+          "type": "string",
+          "maxLength": 255
+        }
+      }
+    },
+    "secret_fields": [
+      "api_token"
+    ],
+    "package": null,
+    "auth": "api_token",
+    "oauth_vendor": null,
+    "objects": [
+      {
+        "id": "audit",
+        "label": "Audit logs",
+        "default_ident": "cursor_audit"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "cursor_org",
+    "family": "saas",
+    "label": "Cursor organization",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "instance": {
+          "type": "string",
+          "maxLength": 255
+        }
+      }
+    },
+    "secret_fields": [
+      "api_token"
+    ],
+    "package": null,
+    "auth": "api_token",
+    "oauth_vendor": null,
+    "objects": [
+      {
+        "id": "members",
+        "label": "Members",
+        "default_ident": "cursor_members"
+      },
+      {
+        "id": "groups",
+        "label": "Groups",
+        "default_ident": "cursor_groups"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "atlassian_audit",
+    "family": "saas",
+    "label": "Atlassian audit logs",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "org_id": {
+          "type": "string",
+          "maxLength": 128
+        }
+      }
+    },
+    "secret_fields": [
+      "api_token"
+    ],
+    "package": null,
+    "auth": "oauth2",
+    "oauth_vendor": "atlassian",
+    "objects": [
+      {
+        "id": "audit_events",
+        "label": "Audit events",
+        "default_ident": "atlassian_audit"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "celigo",
+    "family": "saas",
+    "label": "Celigo",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "instance": {
+          "type": "string",
+          "maxLength": 255
+        }
+      }
+    },
+    "secret_fields": [
+      "api_token"
+    ],
+    "package": null,
+    "auth": "api_token",
+    "oauth_vendor": null,
+    "objects": [
+      {
+        "id": "audit",
+        "label": "Audit",
+        "default_ident": "celigo_audit"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "confluence",
+    "family": "saas",
+    "label": "Confluence",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "secret_fields": [
+      "api_token"
+    ],
+    "package": null,
+    "auth": "oauth2",
+    "oauth_vendor": "atlassian",
+    "objects": [
+      {
+        "id": "spaces",
+        "label": "Spaces",
+        "default_ident": "confluence_spaces"
+      },
+      {
+        "id": "pages",
+        "label": "Pages",
+        "default_ident": "confluence_pages"
+      },
+      {
+        "id": "comments",
+        "label": "Comments",
+        "default_ident": "confluence_comments"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "dynamics365",
+    "family": "saas",
+    "label": "Dynamics 365",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "instance": {
+          "type": "string",
+          "maxLength": 255
+        }
+      }
+    },
+    "secret_fields": [
+      "api_token"
+    ],
+    "package": null,
+    "auth": "oauth2",
+    "oauth_vendor": "microsoft",
+    "objects": [
+      {
+        "id": "accounts",
+        "label": "Accounts",
+        "default_ident": "d365_accounts"
+      },
+      {
+        "id": "contacts",
+        "label": "Contacts",
+        "default_ident": "d365_contacts"
+      },
+      {
+        "id": "opportunities",
+        "label": "Opportunities",
+        "default_ident": "d365_opportunities"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "github_api",
+    "family": "saas",
+    "label": "GitHub",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "org": {
+          "type": "string",
+          "maxLength": 128
+        }
+      }
+    },
+    "secret_fields": [
+      "api_token"
+    ],
+    "package": null,
+    "auth": "oauth2",
+    "oauth_vendor": "github",
+    "objects": [
+      {
+        "id": "repositories",
+        "label": "Repositories",
+        "default_ident": "github_repositories"
+      },
+      {
+        "id": "issues",
+        "label": "Issues",
+        "default_ident": "github_issues"
+      },
+      {
+        "id": "pull_requests",
+        "label": "Pull requests",
+        "default_ident": "github_pull_requests"
+      },
+      {
+        "id": "commits",
+        "label": "Commits",
+        "default_ident": "github_commits"
+      },
+      {
+        "id": "issue_comments",
+        "label": "Issue comments",
+        "default_ident": "github_issue_comments"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "glean",
+    "family": "saas",
+    "label": "Glean",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "instance": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      }
+    },
+    "secret_fields": [
+      "api_token"
+    ],
+    "package": null,
+    "auth": "api_token",
+    "oauth_vendor": null,
+    "objects": [
+      {
+        "id": "shortcuts",
+        "label": "Shortcuts",
+        "default_ident": "glean_shortcuts"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "gmail",
+    "family": "saas",
+    "label": "Gmail",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "secret_fields": [
+      "api_token"
+    ],
+    "package": null,
+    "auth": "oauth2",
+    "oauth_vendor": "google",
+    "objects": [
+      {
+        "id": "labels",
+        "label": "Labels",
+        "default_ident": "gmail_labels"
+      },
+      {
+        "id": "messages",
+        "label": "Messages",
+        "default_ident": "gmail_messages"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "google_ads",
+    "family": "saas",
+    "label": "Google Ads",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "customer_id": {
+          "type": "string",
+          "maxLength": 32
+        }
+      }
+    },
+    "secret_fields": [
+      "api_token"
+    ],
+    "package": null,
+    "auth": "oauth2",
+    "oauth_vendor": "google",
+    "objects": [
+      {
+        "id": "campaigns",
+        "label": "Campaigns",
+        "default_ident": "google_ads_campaigns"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "google_analytics",
+    "family": "saas",
+    "label": "Google Analytics",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "property_id": {
+          "type": "string",
+          "maxLength": 64
+        }
+      }
+    },
+    "secret_fields": [
+      "api_token"
+    ],
+    "package": null,
+    "auth": "oauth2",
+    "oauth_vendor": "google",
+    "objects": [
+      {
+        "id": "reports",
+        "label": "Reports",
+        "default_ident": "ga4_reports"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "google_search_console",
+    "family": "saas",
+    "label": "Google Search Console",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "site_url": {
+          "type": "string",
+          "maxLength": 512
+        }
+      }
+    },
+    "secret_fields": [
+      "api_token"
+    ],
+    "package": null,
+    "auth": "oauth2",
+    "oauth_vendor": "google",
+    "objects": [
+      {
+        "id": "search_analytics",
+        "label": "Search analytics",
+        "default_ident": "gsc_search_analytics"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "google_drive",
+    "family": "files",
+    "label": "Google Drive",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "secret_fields": [
+      "api_token"
+    ],
+    "package": null,
+    "auth": "oauth2",
+    "oauth_vendor": "google",
+    "objects": [
+      {
+        "id": "files",
+        "label": "Files",
+        "default_ident": "google_drive_files"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "hubspot",
+    "family": "saas",
+    "label": "HubSpot",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "secret_fields": [
+      "api_token"
+    ],
+    "package": null,
+    "auth": "oauth2",
+    "oauth_vendor": "hubspot",
+    "objects": [
+      {
+        "id": "contacts",
+        "label": "Contacts",
+        "default_ident": "hubspot_contacts"
+      },
+      {
+        "id": "companies",
+        "label": "Companies",
+        "default_ident": "hubspot_companies"
+      },
+      {
+        "id": "deals",
+        "label": "Deals",
+        "default_ident": "hubspot_deals"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "jira",
+    "family": "saas",
+    "label": "Jira",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "secret_fields": [
+      "api_token"
+    ],
+    "package": null,
+    "auth": "oauth2",
+    "oauth_vendor": "atlassian",
+    "objects": [
+      {
+        "id": "projects",
+        "label": "Projects",
+        "default_ident": "jira_projects"
+      },
+      {
+        "id": "issues",
+        "label": "Issues",
+        "default_ident": "jira_issues"
+      },
+      {
+        "id": "issue_comments",
+        "label": "Issue comments",
+        "default_ident": "jira_issue_comments"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "linkedin_ads",
+    "family": "saas",
+    "label": "LinkedIn Ads",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "secret_fields": [
+      "api_token"
+    ],
+    "package": null,
+    "auth": "oauth2",
+    "oauth_vendor": "linkedin",
+    "objects": [
+      {
+        "id": "ad_accounts",
+        "label": "Ad accounts",
+        "default_ident": "linkedin_ad_accounts"
+      },
+      {
+        "id": "campaigns",
+        "label": "Campaigns",
+        "default_ident": "linkedin_campaigns"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "marketo",
+    "family": "saas",
+    "label": "Marketo",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "instance": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      }
+    },
+    "secret_fields": [
+      "api_token",
+      "client_id",
+      "client_secret"
+    ],
+    "package": null,
+    "auth": "api_token",
+    "oauth_vendor": null,
+    "objects": [
+      {
+        "id": "leads",
+        "label": "Leads",
+        "default_ident": "marketo_leads"
+      },
+      {
+        "id": "lists",
+        "label": "Lists",
+        "default_ident": "marketo_lists"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "meta_ads",
+    "family": "saas",
+    "label": "Meta Ads",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "secret_fields": [
+      "api_token"
+    ],
+    "package": null,
+    "auth": "oauth2",
+    "oauth_vendor": "meta",
+    "objects": [
+      {
+        "id": "adaccounts",
+        "label": "Ad accounts",
+        "default_ident": "meta_adaccounts"
+      },
+      {
+        "id": "campaigns",
+        "label": "Campaigns",
+        "default_ident": "meta_campaigns"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "monday",
+    "family": "saas",
+    "label": "Monday.com",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "instance": {
+          "type": "string",
+          "maxLength": 255
+        }
+      }
+    },
+    "secret_fields": [
+      "api_token"
+    ],
+    "package": null,
+    "auth": "api_token",
+    "oauth_vendor": null,
+    "objects": [
+      {
+        "id": "boards",
+        "label": "Boards",
+        "default_ident": "monday_boards"
+      },
+      {
+        "id": "users",
+        "label": "Users",
+        "default_ident": "monday_users"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "netskope_logs",
+    "family": "saas",
+    "label": "Netskope logs",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "instance": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      }
+    },
+    "secret_fields": [
+      "api_token"
+    ],
+    "package": null,
+    "auth": "api_token",
+    "oauth_vendor": null,
+    "objects": [
+      {
+        "id": "events",
+        "label": "Events",
+        "default_ident": "netskope_events"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "netsuite",
+    "family": "saas",
+    "label": "NetSuite",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "account_id": {
+          "type": "string",
+          "maxLength": 32
+        }
+      }
+    },
+    "secret_fields": [
+      "api_token"
+    ],
+    "package": null,
+    "auth": "api_token",
+    "oauth_vendor": null,
+    "objects": [
+      {
+        "id": "customer",
+        "label": "Customers",
+        "default_ident": "netsuite_customers"
+      },
+      {
+        "id": "invoice",
+        "label": "Invoices",
+        "default_ident": "netsuite_invoices"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "notion",
+    "family": "saas",
+    "label": "Notion",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "secret_fields": [
+      "api_token"
+    ],
+    "package": null,
+    "auth": "oauth2",
+    "oauth_vendor": "notion",
+    "objects": [
+      {
+        "id": "databases",
+        "label": "Databases",
+        "default_ident": "notion_databases"
+      },
+      {
+        "id": "pages",
+        "label": "Pages",
+        "default_ident": "notion_pages"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "openai_admin",
+    "family": "saas",
+    "label": "OpenAI",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "instance": {
+          "type": "string",
+          "maxLength": 255
+        }
+      }
+    },
+    "secret_fields": [
+      "api_token"
+    ],
+    "package": null,
+    "auth": "api_token",
+    "oauth_vendor": null,
+    "objects": [
+      {
+        "id": "users",
+        "label": "Users",
+        "default_ident": "openai_users"
+      },
+      {
+        "id": "costs",
+        "label": "Costs",
+        "default_ident": "openai_costs"
+      },
+      {
+        "id": "audit",
+        "label": "Audit logs",
+        "default_ident": "openai_audit"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "outlook",
+    "family": "saas",
+    "label": "Outlook",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "secret_fields": [
+      "api_token"
+    ],
+    "package": null,
+    "auth": "oauth2",
+    "oauth_vendor": "microsoft",
+    "objects": [
+      {
+        "id": "mail_folders",
+        "label": "Mail folders",
+        "default_ident": "outlook_folders"
+      },
+      {
+        "id": "messages",
+        "label": "Messages",
+        "default_ident": "outlook_messages"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "pagerduty",
+    "family": "saas",
+    "label": "PagerDuty",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "instance": {
+          "type": "string",
+          "maxLength": 255
+        }
+      }
+    },
+    "secret_fields": [
+      "api_token"
+    ],
+    "package": null,
+    "auth": "api_token",
+    "oauth_vendor": null,
+    "objects": [
+      {
+        "id": "incidents",
+        "label": "Incidents",
+        "default_ident": "pagerduty_incidents"
+      },
+      {
+        "id": "services",
+        "label": "Services",
+        "default_ident": "pagerduty_services"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "pendo",
+    "family": "saas",
+    "label": "Pendo",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "instance": {
+          "type": "string",
+          "maxLength": 255
+        }
+      }
+    },
+    "secret_fields": [
+      "api_token"
+    ],
+    "package": null,
+    "auth": "api_token",
+    "oauth_vendor": null,
+    "objects": [
+      {
+        "id": "visitors",
+        "label": "Visitors",
+        "default_ident": "pendo_visitors"
+      },
+      {
+        "id": "events",
+        "label": "Events",
+        "default_ident": "pendo_events"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "reddit_ads",
+    "family": "saas",
+    "label": "Reddit Ads",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "secret_fields": [
+      "api_token"
+    ],
+    "package": null,
+    "auth": "oauth2",
+    "oauth_vendor": "reddit",
+    "objects": [
+      {
+        "id": "ad_accounts",
+        "label": "Ad accounts",
+        "default_ident": "reddit_ad_accounts"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "salesforce",
+    "family": "saas",
+    "label": "Salesforce",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "instance": {
+          "type": "string",
+          "maxLength": 255
+        }
+      }
+    },
+    "secret_fields": [
+      "api_token"
+    ],
+    "package": null,
+    "auth": "oauth2",
+    "oauth_vendor": "salesforce",
+    "objects": [
+      {
+        "id": "Account",
+        "label": "Account",
+        "default_ident": "salesforce_account"
+      },
+      {
+        "id": "Opportunity",
+        "label": "Opportunity",
+        "default_ident": "salesforce_opportunity"
+      },
+      {
+        "id": "Contact",
+        "label": "Contact",
+        "default_ident": "salesforce_contact"
+      },
+      {
+        "id": "Lead",
+        "label": "Lead",
+        "default_ident": "salesforce_lead"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "sfmc",
+    "family": "saas",
+    "label": "Salesforce Marketing Cloud",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "instance": {
+          "type": "string",
+          "maxLength": 255
+        }
+      }
+    },
+    "secret_fields": [
+      "api_token"
+    ],
+    "package": null,
+    "auth": "oauth2",
+    "oauth_vendor": "sfmc",
+    "objects": [
+      {
+        "id": "journeys",
+        "label": "Journeys",
+        "default_ident": "sfmc_journeys"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "sendgrid",
+    "family": "saas",
+    "label": "SendGrid",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "instance": {
+          "type": "string",
+          "maxLength": 255
+        }
+      }
+    },
+    "secret_fields": [
+      "api_token"
+    ],
+    "package": null,
+    "auth": "api_token",
+    "oauth_vendor": null,
+    "objects": [
+      {
+        "id": "subusers",
+        "label": "Subusers",
+        "default_ident": "sendgrid_subusers"
+      },
+      {
+        "id": "access",
+        "label": "IP access",
+        "default_ident": "sendgrid_access"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "servicenow",
+    "family": "saas",
+    "label": "ServiceNow",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "instance": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      }
+    },
+    "secret_fields": [
+      "api_token",
+      "password"
+    ],
+    "package": null,
+    "auth": "oauth2",
+    "oauth_vendor": "servicenow",
+    "objects": [
+      {
+        "id": "incident",
+        "label": "Incidents",
+        "default_ident": "servicenow_incident"
+      },
+      {
+        "id": "sys_user",
+        "label": "Users",
+        "default_ident": "servicenow_sys_user"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "sharepoint",
+    "family": "files",
+    "label": "SharePoint",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "secret_fields": [
+      "api_token"
+    ],
+    "package": null,
+    "auth": "oauth2",
+    "oauth_vendor": "microsoft",
+    "objects": [
+      {
+        "id": "sites",
+        "label": "Sites",
+        "default_ident": "sharepoint_sites"
+      },
+      {
+        "id": "lists",
+        "label": "Lists",
+        "default_ident": "sharepoint_lists"
+      },
+      {
+        "id": "files",
+        "label": "Files",
+        "default_ident": "sharepoint_files"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "onedrive",
+    "family": "files",
+    "label": "OneDrive",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "secret_fields": [
+      "api_token"
+    ],
+    "package": null,
+    "auth": "oauth2",
+    "oauth_vendor": "microsoft",
+    "objects": [
+      {
+        "id": "files",
+        "label": "Files",
+        "default_ident": "onedrive_files"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "smartsheet",
+    "family": "saas",
+    "label": "Smartsheet",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "secret_fields": [
+      "api_token"
+    ],
+    "package": null,
+    "auth": "oauth2",
+    "oauth_vendor": "smartsheet",
+    "objects": [
+      {
+        "id": "sheets",
+        "label": "Sheets",
+        "default_ident": "smartsheet_sheets"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "square",
+    "family": "saas",
+    "label": "Square",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "secret_fields": [
+      "api_token"
+    ],
+    "package": null,
+    "auth": "oauth2",
+    "oauth_vendor": "square",
+    "objects": [
+      {
+        "id": "payments",
+        "label": "Payments",
+        "default_ident": "square_payments"
+      },
+      {
+        "id": "orders",
+        "label": "Orders",
+        "default_ident": "square_orders"
+      },
+      {
+        "id": "catalog",
+        "label": "Catalog",
+        "default_ident": "square_catalog"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "strac",
+    "family": "saas",
+    "label": "Strac",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "instance": {
+          "type": "string",
+          "maxLength": 255
+        }
+      }
+    },
+    "secret_fields": [
+      "api_token"
+    ],
+    "package": null,
+    "auth": "api_token",
+    "oauth_vendor": null,
+    "objects": [
+      {
+        "id": "audit",
+        "label": "Audit",
+        "default_ident": "strac_audit"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "tiktok_ads",
+    "family": "saas",
+    "label": "TikTok Ads",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "secret_fields": [
+      "api_token"
+    ],
+    "package": null,
+    "auth": "oauth2",
+    "oauth_vendor": "tiktok",
+    "objects": [
+      {
+        "id": "advertisers",
+        "label": "Advertisers",
+        "default_ident": "tiktok_advertisers"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "verkada",
+    "family": "saas",
+    "label": "Verkada",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "instance": {
+          "type": "string",
+          "maxLength": 255
+        }
+      }
+    },
+    "secret_fields": [
+      "api_token"
+    ],
+    "package": null,
+    "auth": "api_token",
+    "oauth_vendor": null,
+    "objects": [
+      {
+        "id": "audit",
+        "label": "Audit",
+        "default_ident": "verkada_audit"
+      },
+      {
+        "id": "users",
+        "label": "Users",
+        "default_ident": "verkada_users"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "wiz_audit",
+    "family": "saas",
+    "label": "Wiz audit logs",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "instance": {
+          "type": "string",
+          "maxLength": 255
+        }
+      }
+    },
+    "secret_fields": [
+      "api_token"
+    ],
+    "package": null,
+    "auth": "api_token",
+    "oauth_vendor": null,
+    "objects": [
+      {
+        "id": "audit",
+        "label": "Audit",
+        "default_ident": "wiz_audit"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "workday_hcm",
+    "family": "saas",
+    "label": "Workday HCM",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "instance": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      }
+    },
+    "secret_fields": [
+      "api_token"
+    ],
+    "package": null,
+    "auth": "oauth2",
+    "oauth_vendor": "workday",
+    "objects": [
+      {
+        "id": "workers",
+        "label": "Workers",
+        "default_ident": "workday_workers"
+      },
+      {
+        "id": "orgs",
+        "label": "Organizations",
+        "default_ident": "workday_orgs"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "workday_reports",
+    "family": "saas",
+    "label": "Workday reports",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "instance": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "report": {
+          "type": "string",
+          "maxLength": 255
+        }
+      }
+    },
+    "secret_fields": [
+      "api_token"
+    ],
+    "package": null,
+    "auth": "oauth2",
+    "oauth_vendor": "workday",
+    "objects": [
+      {
+        "id": "reports",
+        "label": "Reports",
+        "default_ident": "workday_reports"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "workiva",
+    "family": "saas",
+    "label": "Workiva",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "secret_fields": [
+      "api_token"
+    ],
+    "package": null,
+    "auth": "oauth2",
+    "oauth_vendor": "workiva",
+    "objects": [
+      {
+        "id": "users",
+        "label": "Users",
+        "default_ident": "workiva_users"
+      },
+      {
+        "id": "audit",
+        "label": "Audit",
+        "default_ident": "workiva_audit"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "zendesk",
+    "family": "saas",
+    "label": "Zendesk Support",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "instance": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      }
+    },
+    "secret_fields": [
+      "api_token"
+    ],
+    "package": null,
+    "auth": "oauth2",
+    "oauth_vendor": "zendesk",
+    "objects": [
+      {
+        "id": "tickets",
+        "label": "Tickets",
+        "default_ident": "zendesk_tickets"
+      },
+      {
+        "id": "users",
+        "label": "Users",
+        "default_ident": "zendesk_users"
+      },
+      {
+        "id": "organizations",
+        "label": "Organizations",
+        "default_ident": "zendesk_organizations"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "zip",
+    "family": "saas",
+    "label": "Zip",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "instance": {
+          "type": "string",
+          "maxLength": 255
+        }
+      }
+    },
+    "secret_fields": [
+      "api_token"
+    ],
+    "package": null,
+    "auth": "api_token",
+    "oauth_vendor": null,
+    "objects": [
+      {
+        "id": "purchase_orders",
+        "label": "Purchase orders",
+        "default_ident": "zip_pos"
+      },
+      {
+        "id": "invoices",
+        "label": "Invoices",
+        "default_ident": "zip_invoices"
+      },
+      {
+        "id": "vendors",
+        "label": "Vendors",
+        "default_ident": "zip_vendors"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "zoho_books",
+    "family": "saas",
+    "label": "Zoho Books",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "organization_id": {
+          "type": "string",
+          "maxLength": 32
+        }
+      }
+    },
+    "secret_fields": [
+      "api_token"
+    ],
+    "package": null,
+    "auth": "oauth2",
+    "oauth_vendor": "zoho",
+    "objects": [
+      {
+        "id": "invoices",
+        "label": "Invoices",
+        "default_ident": "zoho_invoices"
+      },
+      {
+        "id": "contacts",
+        "label": "Contacts",
+        "default_ident": "zoho_contacts"
+      }
+    ],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "mariadb",
+    "family": "rdbms",
+    "label": "MariaDB",
+    "declared_status": "live",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "host": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "port": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "dbname": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "dbuser": {
+          "type": "string",
+          "maxLength": 128
+        }
+      }
+    },
+    "secret_fields": [
+      "password"
+    ],
+    "package": "pymysql",
+    "auth": "password",
+    "oauth_vendor": null,
+    "objects": [],
+    "change_mode": "bounded_pull"
+  },
+  {
+    "id": "oracle",
+    "family": "rdbms",
+    "label": "Oracle",
+    "declared_status": "coming",
+    "capabilities": [
+      "test",
+      "list_objects",
+      "preview",
+      "pull"
+    ],
+    "config_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "secret_fields": [
+      "password"
+    ],
+    "package": null,
+    "auth": "password",
+    "oauth_vendor": null,
+    "objects": [],
+    "change_mode": "bounded_pull"
+  }
+]
